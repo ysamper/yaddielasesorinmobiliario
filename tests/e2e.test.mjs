@@ -117,3 +117,35 @@ test('#11 la tarjeta destacada del blog no deja hueco vacío a 1440', { skip }, 
   assert.ok(card - content < 120, `hueco de ${Math.round(card - content)} px (tarjeta ${Math.round(card)} px)`);
   await p.context().close();
 });
+
+test('webs-para-asesores: sin scroll horizontal a 375, 768 y 1440', { skip }, async () => {
+  for (const width of [375, 768, 1440]) {
+    const p = await page({ viewport: { width, height: 900 } });
+    await p.goto(`${base}/webs-para-asesores/`);
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(over <= 0, `a ${width}px sobra ${over}px de ancho`);
+    await p.context().close();
+  }
+});
+
+test('webs-para-asesores: el formulario se recorre con teclado y exige privacidad', { skip }, async () => {
+  const p = await page({ viewport: { width: 375, height: 812 } });
+  await p.goto(`${base}/webs-para-asesores/`);
+  await p.click('a[href="#hablamos"]');
+  await p.focus('#wa-nombre');
+  const order = [];
+  for (let i = 0; i < 8; i++) {
+    order.push(await p.evaluate(() => document.activeElement.id || document.activeElement.textContent.trim()));
+    await p.keyboard.press('Tab');
+  }
+  for (const id of ['wa-nombre', 'wa-email', 'wa-tipo', 'wa-web', 'wa-mensaje', 'wa-privacidad']) {
+    assert.ok(order.includes(id), `#${id} no recibe foco con Tab: ${order.join(', ')}`);
+  }
+  await p.fill('#wa-nombre', 'Prueba');
+  await p.fill('#wa-email', 'prueba@example.com');
+  const valid = await p.evaluate(() => document.querySelector('form[name="webs-asesores"]').checkValidity());
+  assert.equal(valid, false, 'sin privacidad el formulario no es válido');
+  await p.check('#wa-privacidad');
+  assert.equal(await p.evaluate(() => document.querySelector('form[name="webs-asesores"]').checkValidity()), true);
+  await p.context().close();
+});

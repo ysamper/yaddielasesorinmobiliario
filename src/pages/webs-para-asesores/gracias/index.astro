@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Solicitud recibida | Webs para asesores | Yaddiel Samper"
+  description="He recibido tu solicitud sobre una web para tu actividad inmobiliaria. Te respondo en 24 horas laborables."
+  noindex>
+  <section class="wa-thanks">
+    <div class="section-inner">
+      <div class="section-tag">Solicitud recibida</div>
+      <h1>Gracias. <em>Te respondo en 24 horas laborables.</em></h1>
+      <p>Si es urgente, escríbeme por WhatsApp al <a href="https://wa.me/34679891027">+34 679 89 10 27</a>.</p>
+      <p><a href="/webs-para-asesores">&larr; Volver a webs para asesores</a></p>
+    </div>
+  </section>
+  <style>
+    .wa-thanks { padding: 9rem 3rem 6rem; min-height: 60vh; }
+    .wa-thanks::after { display: none; }
+    .wa-thanks h1 { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; line-height: 1.15; color: var(--ink); margin-bottom: 1.5rem; max-width: 22ch; }
+    .wa-thanks h1 em { font-style: italic; color: var(--gold); }
+    .wa-thanks p { color: var(--text-body); line-height: 1.7; margin-top: 0.75rem; }
+    .wa-thanks a { color: var(--gold); display: inline-block; min-height: 44px; line-height: 44px; }
+    @media (max-width: 768px) { .wa-thanks { padding: 7rem 1.25rem 4rem; } }
+  </style>
+</BaseLayout>

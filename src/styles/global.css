@@ -1854,3 +1854,24 @@ a.footer-contact-value:hover { color: var(--cream); }
   .cta-box h2 { font-size: 1.6rem; }
   .review-card { flex: 0 0 260px; }
 }
+
+/* ================================================================
+   PEER LINE — enlace discreto al servicio de webs para asesores
+   ================================================================ */
+.peer-line {
+  padding: 1.5rem 3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  border-top: 1px solid var(--border-fine);
+}
+.peer-line a {
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+}
+@media (max-width: 768px) {
+  .peer-line { padding: 1.25rem; }
+}
