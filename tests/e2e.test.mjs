@@ -149,3 +149,37 @@ test('webs-para-asesores: el formulario se recorre con teclado y exige privacida
   assert.equal(await p.evaluate(() => document.querySelector('form[name="webs-asesores"]').checkValidity()), true);
   await p.context().close();
 });
+
+test('menú: cada enlace cabe en una línea y "Para asesores y oficinas" se ve en todos los anchos', { skip }, async () => {
+  for (const width of [375, 768, 900, 1024, 1180, 1280, 1440]) {
+    const p = await page({ viewport: { width, height: 900 } });
+    await p.goto(`${base}/`);
+    const burger = await p.isVisible('.nav-toggle');
+    if (burger) { await p.click('.nav-toggle'); await p.waitForTimeout(500); }
+    const r = await p.evaluate(() => {
+      const nav = document.querySelector('nav.site-nav');
+      // Líneas de texto distintas que ocupa un enlace (por su coordenada vertical).
+      const lines = (el) => { const rg = document.createRange(); rg.selectNodeContents(el);
+        return new Set([...rg.getClientRects()].map((c) => Math.round(c.top))).size; };
+      const items = [...nav.querySelectorAll('.nav-link, .nav-cta')];
+      const link = nav.querySelector('a.nav-link[href="/webs-para-asesores"]');
+      const box = link?.getBoundingClientRect();
+      const brand = nav.querySelector('.nav-brand').getBoundingClientRect();
+      // El texto no debe invadir el margen interior del menú (lateral o barra).
+      const panel = nav.querySelector('.nav-actions');
+      const limit = panel.getBoundingClientRect().right - parseFloat(getComputedStyle(panel).paddingRight);
+      const rg = document.createRange(); if (link) rg.selectNodeContents(link);
+      const textRight = link ? Math.max(...[...rg.getClientRects()].map((c) => c.right)) : Infinity;
+      return { found: !!link, visible: !!box && box.width > 0 && box.left >= 0 && box.right <= innerWidth,
+        inside: textRight <= limit + 0.5, textRight, limit,
+        wrapped: items.filter((el) => lines(el) > 1).map((el) => el.textContent.trim()),
+        gap: items[0].getBoundingClientRect().left - brand.right };
+    });
+    assert.ok(r.found, `a ${width}px no hay enlace en el menú`);
+    assert.ok(r.visible, `a ${width}px el enlace no se ve`);
+    assert.ok(r.inside, `a ${width}px el texto se sale del menú (${Math.round(r.textRight)} > ${Math.round(r.limit)})`);
+    assert.deepEqual(r.wrapped, [], `a ${width}px se parten en dos líneas: ${r.wrapped.join(', ')}`);
+    if (!burger) assert.ok(r.gap >= 24, `a ${width}px el menú se pega a la marca (${Math.round(r.gap)} px)`);
+    await p.context().close();
+  }
+});
