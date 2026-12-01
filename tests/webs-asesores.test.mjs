@@ -92,12 +92,12 @@ test('página de gracias en español, noindex y fuera del sitemap', () => {
   assert.doesNotMatch(sm, /webs-para-asesores\/gracias/);
 });
 
-test('entradas: enlace en el pie y una línea al final de la home, no en el menú', () => {
+test('entradas: menú principal, pie y una línea al final de la home', () => {
   const index = read('index.html');
   const footer = index.slice(index.indexOf('<footer'));
   assert.match(footer, /href="\/webs-para-asesores"/);
   const nav = index.slice(index.indexOf('<nav'), index.indexOf('</nav>'));
-  assert.doesNotMatch(nav, /webs-para-asesores/);
+  assert.match(nav, /<a href="\/webs-para-asesores" class="nav-link"[^>]*>\s*Para asesores y oficinas\s*<\/a>/);
   const main = index.slice(0, index.indexOf('<footer'));
   assert.match(main, /href="\/webs-para-asesores"[^>]*>[\s\S]{0,200}?<\/a>/);
   assert.match(text(main), /¿Eres asesor y necesitas una web como esta\?/);

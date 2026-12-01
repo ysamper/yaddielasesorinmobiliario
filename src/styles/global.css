@@ -145,6 +145,7 @@ nav.site-nav.scrolled {
   text-transform: uppercase;
   color: var(--text-body);
   text-decoration: none;
+  white-space: nowrap;
   position: relative;
   transition: color 0.3s;
 }
@@ -1726,15 +1727,13 @@ a.footer-contact-value:hover { color: var(--cream); }
   .diff-numeral-bg { font-size: 10rem; }
 }
 
-@media (max-width: 768px) {
-  nav.site-nav { padding: 1rem 1.25rem; }
-  nav.site-nav.scrolled { padding: 0.65rem 1.25rem; }
-
+/* El menú completo necesita ~1110 px en una línea: por debajo se usa el menú lateral. */
+@media (max-width: 1120px) {
   .nav-toggle { display: flex; }
   .nav-actions {
     position: fixed;
     top: 0; right: 0;
-    width: 280px; height: 100dvh;
+    width: min(300px, 100vw - 3rem); height: 100dvh;
     background: var(--cream);
     flex-direction: column;
     align-items: flex-start;
@@ -1757,6 +1756,11 @@ a.footer-contact-value:hover { color: var(--cream); }
 
   /* Mobile backdrop */
   .nav-backdrop { display: block; }
+}
+
+@media (max-width: 768px) {
+  nav.site-nav { padding: 1rem 1.25rem; }
+  nav.site-nav.scrolled { padding: 0.65rem 1.25rem; }
 
   .hero {
     perspective: none;
