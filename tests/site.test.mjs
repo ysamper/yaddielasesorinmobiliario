@@ -21,7 +21,7 @@ test('#1 teléfono y email se pueden pulsar en contacto y pie', () => {
   assert.match(contacto, /href="mailto:yaddiel\.samper@century21\.es"/);
   const footer = blogPost.slice(blogPost.indexOf('<footer'));
   assert.match(footer, /href="tel:\+34679891027"/);
-  assert.match(footer, /href="mailto:yaddiel\.samper@century21\.es"/);
+  assert.match(footer, /href="mailto:procesos\.comercial@protonmail\.com"/);
 });
 
 test('#1 el hero ofrece WhatsApp o llamada', () => {
