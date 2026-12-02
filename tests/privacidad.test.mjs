@@ -81,9 +81,35 @@ test('decisiones de Chester aplicadas en ES y EN', () => {
     assert.doesNotMatch(t, /Lighthouse/);
     assert.match(t, /Calendly/);
     assert.match(t, /Beehiiv/);
-    // La Lista Robinson solo queda en 3.7 (información al oponerse), no como consulta previa en 3.5.
-    assert.equal(t.match(/Robinson/g).length, 1);
   }
+});
+
+// Trozo de HTML entre el encabezado que empieza por `from` y el siguiente encabezado h2/h3.
+const sectionHtml = (html, from) => {
+  const b = body(html);
+  const start = b.search(new RegExp(`<h[23][^>]*>${from.replace(/\./g, '\\.')}`));
+  assert.ok(start > -1, `falta el apartado ${from}`);
+  const next = b.slice(start + 4).search(/<h[23][\s>]/);
+  return b.slice(start, next === -1 ? undefined : start + 4 + next);
+};
+
+test('3.5 no promete consultar la Lista Robinson (aún no hay consulta)', () => {
+  for (const p of [ES, EN]) assert.doesNotMatch(text(sectionHtml(read(p), '3.5')), /Robinson/, p);
+});
+
+test('derechos: procedimiento de resolución de conflictos de la Lista Robinson (Reglamento SLR, art. 19.10)', () => {
+  const es = sectionHtml(read(ES), '7.');
+  const en = sectionHtml(read(EN), '7.');
+  for (const s of [es, en]) {
+    assert.match(s, /href="https:\/\/legal\.adigital\.org\/protocolo-adrc\/"/);
+    assert.match(s, /href="https:\/\/www\.listarobinson\.es\/"/);
+    assert.match(text(s), /Protocolo de atención de derechos y de resolución de conflictos/);
+    assert.match(text(s), /Adigital/);
+  }
+  assert.match(text(es), /inscrito en la Lista Robinson/);
+  assert.match(text(es), /procedimiento de resolución de conflictos del Servicio de Lista Robinson/);
+  assert.match(text(en), /registered on the Robinson List/);
+  assert.match(text(en), /conflict resolution procedure of the Robinson List Service/);
 });
 
 test('la home: una sola casilla (la de privacidad) y Lystos descrito igual que en la política', () => {
