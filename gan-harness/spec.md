@@ -7,7 +7,7 @@ Redesign the homepage of yaddielasesorinmobiliario.com — a premium real estate
 ## Brand Identity
 
 - **Person:** Yaddiel Samper Leal — 3x Award Winner for Best Advisor in Institutional Transactions in the Canary Islands
-- **Company:** Century 21 Lighthouse
+- **Company:** Century 21
 - **Location:** Calle Dr. Antonio González, 9, 38205 La Laguna, Santa Cruz de Tenerife
 - **Market:** Real estate investors (NPL/bank assets) + property sellers seeking premium, exclusive service
 - **Tone:** Authoritative, premium, direct, no-nonsense. Think luxury finance meets real estate.
