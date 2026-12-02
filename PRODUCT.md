@@ -11,7 +11,7 @@ Split de contenido objetivo: 60% inversor / 40% vendedor.
 
 ## Marca
 
-Yaddiel Samper Leal. Asesor inmobiliario, Century 21 Lighthouse, Santa Cruz de Tenerife.
+Yaddiel Samper Leal. Asesor inmobiliario, Century 21, Santa Cruz de Tenerife.
 Especialista en NPL (Non-Performing Loans) y transacciones institucionales.
 3x Premio GOAL Mejor Asesor en Transacciones Institucionales Canarias
 (Century 21 España; el más reciente, Q3 2026).

@@ -13,7 +13,7 @@ Asesor inmobiliario especializado en inversión y activos NPL en Tenerife, con a
 **What he does:**
 Mediates operations between private investors and investment funds for NPL and institutional asset purchases in the Canary Islands. Also captures residential properties under exclusive listing agreements. 3 years in sector. 3x GOAL Award — Best Advisor for Institutional Transactions in Canarias (Century 21 España, most recent Q3 2026).
 
-**Company:** Century 21 Lighthouse, Santa Cruz de Tenerife
+**Company:** Century 21, Santa Cruz de Tenerife
 **Type:** Personal brand / professional services / real estate advisory
 **Category:** Real estate investment advisory (NPL specialist)
 
