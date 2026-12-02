@@ -21,7 +21,7 @@ test('#1 teléfono y email se pueden pulsar en contacto y pie', () => {
   assert.match(contacto, /href="mailto:yaddiel\.samper@century21\.es"/);
   const footer = blogPost.slice(blogPost.indexOf('<footer'));
   assert.match(footer, /href="tel:\+34679891027"/);
-  assert.match(footer, /href="mailto:yaddiel\.samper@century21\.es"/);
+  assert.match(footer, /href="mailto:procesos\.comercial@protonmail\.com"/);
 });
 
 test('#1 el hero ofrece WhatsApp o llamada', () => {
@@ -29,14 +29,15 @@ test('#1 el hero ofrece WhatsApp o llamada', () => {
   assert.match(hero, /href="https:\/\/wa\.me\/34679891027/);
 });
 
-test('#2 valoración: privacidad obligatoria, comerciales opcional, botón activo', () => {
+test('#2 valoración: privacidad obligatoria, sin casilla de comerciales, botón activo', () => {
   const val = section(index, 'valoracion');
   const inputs = val.match(/<input[^>]*type="checkbox"[^>]*>/g) ?? [];
-  assert.equal(inputs.length, 2, 'deben ser dos casillas');
+  // La casilla de comerciales se quitó: el formulario es un GET a Lystos y no guardaba nada.
+  assert.equal(inputs.length, 1, 'una sola casilla');
   const required = inputs.filter((i) => /\brequired\b/.test(i));
-  assert.equal(required.length, 1, 'solo una casilla obligatoria');
+  assert.equal(required.length, 1, 'la casilla es obligatoria');
   assert.match(val, /política de privacidad/i);
-  assert.match(val, /comunicaciones comerciales/i);
+  assert.doesNotMatch(val, /comunicaciones comerciales/i);
   assert.doesNotMatch(val, /aria-disabled="true"/);
   assert.doesNotMatch(val, /btn-primary-disabled/);
   assert.match(val, /<form[^>]*action="https:\/\/valuation\.lystos\.com/);

@@ -414,14 +414,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
             <input type="checkbox" id="privacy-consent" required aria-describedby="privacy-error" />
             <label for="privacy-consent">He leído y acepto la <a href="/privacidad">política de privacidad</a>. <span class="rgpd-required">(obligatoria)</span></label>
           </div>
-          <div class="rgpd-wrap">
-            <input type="checkbox" id="marketing-consent" />
-            <label for="marketing-consent">Quiero recibir comunicaciones comerciales de Yaddiel Samper sobre mi propiedad y el proceso de venta. Opcional: puedo revocarlo cuando quiera.</label>
-          </div>
           <p class="cta-hint" id="privacy-error" role="alert" hidden>Para continuar, acepta la política de privacidad.</p>
           <button type="submit" class="btn-primary">Quiero mi valoración gratuita</button>
         </form>
-        <p class="cta-disclaimer">La valoración se hace en Lystos, la plataforma que uso como encargado del tratamiento. Tus datos se tratan según el RGPD; los detalles están en la <a href="/privacidad">política de privacidad</a>.</p>
+        <p class="cta-disclaimer">La valoración se hace en Lystos, el proveedor de la herramienta de valoración. Tus datos se tratan según el RGPD; los detalles están en la <a href="/privacidad">política de privacidad</a>.</p>
       </div>
     </div>
   </section>
