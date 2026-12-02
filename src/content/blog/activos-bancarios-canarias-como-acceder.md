@@ -116,4 +116,4 @@ Escríbeme y lo analizamos sin rodeos.
 
 ---
 
-*Yaddiel Samper. Asesor inmobiliario especializado en inversión y activos NPL en Tenerife. Century 21 Lighthouse. 3x Premio al Mejor Asesor en Transacciones Institucionales en Canarias.*
+*Yaddiel Samper. Asesor inmobiliario especializado en inversión y activos NPL en Tenerife. Century 21. 3x Premio al Mejor Asesor en Transacciones Institucionales en Canarias.*
