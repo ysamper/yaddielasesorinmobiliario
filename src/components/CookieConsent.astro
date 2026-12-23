@@ -7,7 +7,7 @@
     <div class="cookie-banner-text">
       <p class="cookie-title">Tu privacidad importa</p>
       <p class="cookie-body">
-        Usamos cookies propias y de terceros (Google Analytics y Meta) para analizar el uso del sitio, mejorar tu experiencia y medir la efectividad de nuestra publicidad. Puedes aceptar o rechazar. Más información en nuestra <a href="/cookies">política de cookies</a> y <a href="/privacidad">política de privacidad</a>.
+        Usamos cookies propias y de terceros (Google Analytics y Meta) para analizar el uso del sitio y medir nuestra publicidad. Más en <a href="/cookies">cookies</a> y <a href="/privacidad">privacidad</a>.
       </p>
     </div>
     <div class="cookie-banner-actions">
@@ -183,6 +183,20 @@
   }
   .cookie-btn-primary:hover {
     background: var(--gold-light);
+  }
+  /* En móvil, franja baja: el aviso no debe tapar el contenido. */
+  @media (max-width: 719px) {
+    .cookie-banner {
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      padding: 0.8rem 1rem;
+    }
+    .cookie-banner-inner { gap: 0.6rem; }
+    .cookie-title { display: none; }
+    .cookie-body { font-size: 0.8rem; line-height: 1.45; }
+    .cookie-banner-actions { flex-wrap: nowrap; }
+    .cookie-btn { flex: 1; min-height: 44px; padding-block: 0; }
   }
   @media (min-width: 720px) {
     .cookie-banner-inner {

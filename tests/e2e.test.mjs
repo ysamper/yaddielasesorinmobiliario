@@ -228,3 +228,119 @@ test('blog: la página tiene un H1', { skip }, async () => {
   assert.equal(await p.locator('h1').count(), 1);
   await p.context().close();
 });
+
+// Un artículo de cada público, elegido del propio contenido.
+const articuloDe = async (audience) => {
+  const { readdir } = await import('node:fs/promises');
+  const dir = new URL('../src/content/blog/', import.meta.url).pathname;
+  for (const f of await readdir(dir)) {
+    const md = await readFile(join(dir, f), 'utf8');
+    if (md.includes(`audience: "${audience}"`) && /draft: false/.test(md)) return `/blog/${f.replace(/\.md$/, '')}/`;
+  }
+  throw new Error(`no hay artículos para ${audience}`);
+};
+const CALENDLY = 'https://calendly.com/ysl-yaddielsamper/consulta-gratuita-de-30min';
+
+test('artículo de inversor: cierra con análisis de la operación, WhatsApp y recursos', { skip }, async () => {
+  const p = await page();
+  await p.goto(base + await articuloDe('Inversor'));
+  const cta = p.locator('.article-cta');
+  const hrefs = await cta.locator('a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  assert.equal(hrefs[0], CALENDLY, 'la acción principal es analizar la operación');
+  assert.ok(hrefs.some((h) => h.startsWith('https://wa.me/34679891027')), 'falta WhatsApp');
+  assert.ok(hrefs.includes('/recursos'), 'falta el checklist');
+  assert.doesNotMatch(await cta.innerText(), /valoración|vale tu propiedad/i);
+  await p.context().close();
+});
+
+test('artículo de vendedor: cierra con valoración y WhatsApp', { skip }, async () => {
+  const p = await page();
+  await p.goto(base + await articuloDe('Vendedor'));
+  const hrefs = await p.locator('.article-cta a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  assert.equal(hrefs[0], '/#valoracion');
+  assert.ok(hrefs.some((h) => h.startsWith('https://wa.me/34679891027')), 'falta WhatsApp');
+  assert.ok(!hrefs.includes(CALENDLY));
+  await p.context().close();
+});
+
+test('el WhatsApp del artículo llega con el título ya escrito', { skip }, async () => {
+  const p = await page();
+  await p.goto(base + await articuloDe('Vendedor'));
+  const title = (await p.locator('h1').innerText()).trim();
+  const link = p.locator('.article-cta a[href^="https://wa.me"]');
+  assert.equal(await link.count(), 1, 'falta WhatsApp en el cierre');
+  const href = await link.getAttribute('href');
+  assert.ok(new URL(href).searchParams.get('text').includes(title));
+  await p.context().close();
+});
+
+test('el artículo no repite el título como imagen y conserva la imagen para redes', { skip }, async () => {
+  const p = await page();
+  await p.goto(base + await articuloDe('Inversor'));
+  assert.equal(await p.locator('article img[src^="/og/"]').count(), 0, 'la imagen OG sigue dentro del artículo');
+  assert.match(await p.locator('meta[property="og:image"]').getAttribute('content'), /\/og\/.+\.png$/);
+  await p.context().close();
+});
+
+test('aviso de cookies: ocupa como mucho el 20% del móvil, con los dos botones iguales', { skip }, async () => {
+  const p = await page({ viewport: { width: 375, height: 812 } });
+  await p.goto(base + '/');
+  await p.waitForTimeout(500);
+  const alto = (await p.locator('#cookie-banner').boundingBox()).height;
+  const no = await p.locator('#cookie-reject').boundingBox();
+  const si = await p.locator('#cookie-accept').boundingBox();
+  assert.ok(alto <= 812 * 0.2, `ocupa ${Math.round(alto)} px de 812`);
+  assert.ok(no.height >= 44 && si.height >= 44, 'botones de menos de 44 px');
+  assert.ok(Math.abs(no.width - si.width) < 1, 'rechazar y aceptar deben medir lo mismo');
+  assert.equal(await p.locator('#cookie-banner a[href="/cookies"]').isVisible(), true);
+  await p.context().close();
+});
+
+// Pulsa cada contacto sin salir de la página y devuelve los eventos enviados a Analytics.
+async function eventosAl(consent, ruta, accion) {
+  const p = await page({ viewport: { width: 1280, height: 900 } });
+  if (consent) await p.addInitScript((v) => localStorage.setItem('cookie-consent-v1', JSON.stringify({ value: v })), consent);
+  await p.goto(base + ruta);
+  await p.evaluate(() => { for (const t of ['click', 'submit']) window.addEventListener(t, (e) => {
+    if (t === 'submit' || e.target.closest('a')) e.preventDefault(); }); });
+  await accion(p);
+  const ev = await p.evaluate(() => window.dataLayer.map((a) => [...a]).filter((a) => a[0] === 'event'));
+  await p.context().close();
+  return ev;
+}
+const pulsar = (sel) => (p) => p.locator(sel).first().evaluate((el) => el.click());
+const descargar = (nombre) => async (p) => {
+  const f = p.locator(`form[name="${nombre}"]`);
+  await f.locator('input[type="email"]').fill('prueba@example.com');
+  await f.locator('button[type="submit"]').click();
+};
+
+test('medición: cada contacto envía su evento, sin datos personales', { skip }, async () => {
+  const casos = [
+    ['clic_whatsapp', '/', pulsar('a[href^="https://wa.me"]')],
+    ['clic_telefono', '/', pulsar('a[href^="tel:"]')],
+    ['clic_email', '/', pulsar('a[href^="mailto:"]')],
+    ['clic_calendly', '/', pulsar('a[href^="https://calendly.com"]')],
+    ['solicitud_valoracion', '/', async (p) => { await p.check('#privacy-consent'); await p.click('#valoracion button[type="submit"]'); }],
+    ['descarga_checklist', '/recursos/', descargar('checklist-npl')],
+    ['descarga_guia', '/recursos/', descargar('guia-errores')],
+    ['solicitud_web_asesor', '/webs-para-asesores/', async (p) => {
+      await p.fill('#wa-nombre', 'Prueba'); await p.fill('#wa-email', 'prueba@example.com');
+      await p.check('#wa-privacidad'); await p.click('form[name="webs-asesores"] button[type="submit"]'); }],
+  ];
+  for (const [nombre, ruta, accion] of casos) {
+    const ev = await eventosAl('accepted', ruta, accion);
+    assert.deepEqual(ev.map((e) => e[1]), [nombre]);
+    assert.doesNotMatch(JSON.stringify(ev), /@|34679891027/);
+  }
+});
+
+test('medición: sin aceptar cookies no se envía ningún evento', { skip }, async () => {
+  for (const consent of [null, 'rejected']) {
+    assert.deepEqual(await eventosAl(consent, '/', pulsar('a[href^="https://wa.me"]')), []);
+  }
+});
+
+test('medición: un enlace interno no cuenta como contacto', { skip }, async () => {
+  assert.deepEqual(await eventosAl('accepted', '/', pulsar('a[href^="/blog"]')), []);
+});

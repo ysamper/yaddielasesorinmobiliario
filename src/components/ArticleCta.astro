@@ -1,0 +1,34 @@
+---
+// Cierre de artículo según el lector: el inversor trae una operación, el
+// propietario quiere saber cuánto vale lo suyo.
+interface Props {
+  title: string;
+  audience?: string;
+}
+
+const { title, audience } = Astro.props;
+const whatsapp = 'https://wa.me/34679891027?text=' +
+  encodeURIComponent(`Hola, Yaddiel. He leído tu artículo "${title}" y quiero hacerte una consulta.`);
+---
+<aside class="article-cta" aria-label="Contacto">
+  {audience === 'Inversor' ? (
+    <>
+      <p class="article-cta-title">¿Tienes una operación en estudio?</p>
+      <p>La revisamos juntos en 30 minutos: números, cargas y riesgos. Gratis.</p>
+      <div class="article-cta-actions">
+        <a href="https://calendly.com/ysl-yaddielsamper/consulta-gratuita-de-30min" target="_blank" rel="noopener" class="btn-primary">Analizar una operación</a>
+        <a href={whatsapp} target="_blank" rel="noopener" class="btn-outline">Escribir por WhatsApp</a>
+      </div>
+      <p class="article-cta-note">¿Aún no? Descarga el <a href="/recursos">checklist de due diligence de un NPL</a>.</p>
+    </>
+  ) : (
+    <>
+      <p class="article-cta-title">¿Quieres saber cuánto vale tu propiedad?</p>
+      <p>Recibes un informe con el precio de mercado en menos de 24 horas. Sin compromiso.</p>
+      <div class="article-cta-actions">
+        <a href="/#valoracion" class="btn-primary">Solicitar valoración gratuita</a>
+        <a href={whatsapp} target="_blank" rel="noopener" class="btn-outline">Escribir por WhatsApp</a>
+      </div>
+    </>
+  )}
+</aside>
