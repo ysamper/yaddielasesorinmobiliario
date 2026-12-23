@@ -9,15 +9,16 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   title="Blog | Yaddiel Samper - Análisis del mercado inmobiliario en Canarias"
   description="Datos, análisis y casos reales sobre el mercado inmobiliario en Canarias y Península. Para propietarios e inversores que quieren decidir mejor.">
 
-  <section style="padding-top: 7rem;">
+  <section class="page-section blog-index">
     <div class="section-inner">
       <div class="section-tag fade-in">Mercado inmobiliario</div>
-      <h2 class="section-title fade-in">Artículos y<br><em>análisis de mercado.</em></h2>
+      <h1 class="section-title fade-in">Artículos y<br><em>análisis de mercado.</em></h1>
 
       {posts.length === 0 ? (
         <p style="color: var(--text-muted);">El primer post llega esta semana.</p>
       ) : (
-        <div class="blog-grid fade-in">
+        <!-- Sin fade-in: el observador exige ver el 10% del bloque y esta lista es más alta que diez pantallas de móvil. -->
+        <div class="blog-grid">
           {posts.map(post => (
             <a href={`/blog/${post.slug}`} class="blog-card">
               <span class="blog-card-tag">{post.data.pillar ?? 'Artículo'}</span>

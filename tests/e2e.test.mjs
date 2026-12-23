@@ -183,3 +183,48 @@ test('menú: cada enlace cabe en una línea y "Para asesores y oficinas" se ve e
     await p.context().close();
   }
 });
+
+test('blog: la lista de artículos se ve al entrar, en móvil, tableta y escritorio', { skip }, async () => {
+  for (const viewport of [{ width: 375, height: 812 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }]) {
+    const p = await page({ viewport });
+    await p.goto(base + '/blog/');
+    await p.waitForTimeout(1200);
+    const visible = await p.locator('.blog-card').first().evaluate((el) => {
+      for (let n = el; n; n = n.parentElement) if (Number(getComputedStyle(n).opacity) < 1) return false;
+      return true;
+    });
+    assert.equal(visible, true, `la primera tarjeta es invisible a ${viewport.width} px`);
+    await p.context().close();
+  }
+});
+
+test('blog y recursos: el contenido no toca el borde de la pantalla ni queda bajo el menú', { skip }, async () => {
+  for (const ruta of ['/blog/', '/recursos/']) {
+    for (const width of [375, 768]) {
+      const p = await page({ viewport: { width, height: 812 } });
+      await p.goto(base + ruta);
+      const m = await p.evaluate(() => {
+        const cajas = [...document.querySelectorAll('main .section-inner')].map((el) => {
+          const s = getComputedStyle(el);
+          const r = el.getBoundingClientRect();
+          return { izq: r.left + parseFloat(s.paddingLeft), der: innerWidth - r.right + parseFloat(s.paddingRight) };
+        });
+        return {
+          margen: Math.min(...cajas.flatMap((c) => [c.izq, c.der])),
+          etiqueta: document.querySelector('main .section-tag').getBoundingClientRect().top,
+          menu: document.querySelector('nav.site-nav').getBoundingClientRect().bottom,
+        };
+      });
+      assert.ok(m.margen >= 20, `${ruta} a ${width} px: margen lateral de ${m.margen} px`);
+      assert.ok(m.etiqueta >= m.menu + 8, `${ruta} a ${width} px: la etiqueta (${m.etiqueta}) queda bajo el menú (${m.menu})`);
+      await p.context().close();
+    }
+  }
+});
+
+test('blog: la página tiene un H1', { skip }, async () => {
+  const p = await page();
+  await p.goto(base + '/blog/');
+  assert.equal(await p.locator('h1').count(), 1);
+  await p.context().close();
+});
