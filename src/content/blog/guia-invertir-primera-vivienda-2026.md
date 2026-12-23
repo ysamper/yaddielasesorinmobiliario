@@ -2,6 +2,7 @@
 title: "Guía completa para invertir en tu primera vivienda en 2026"
 description: "Lo que nadie te cuenta antes de meter tu primer euro en ladrillo. ROI realista, errores típicos, y la checklist que uso con mis clientes en Canarias."
 pubDate: 2026-05-13
+updatedDate: 2026-12-23
 pillar: "Inversión"
 audience: "Inversor"
 readingTime: 9
@@ -48,7 +49,7 @@ Antes de firmar arras, exija:
 - IBI último año
 - Cuotas de comunidad y derramas pendientes
 - Acta de la última junta
-- Cédula de habitabilidad
+- Licencia o comunicación previa de primera ocupación (en Canarias sustituye a la cédula de habitabilidad desde 2019)
 
 Si falta algo, no firme. Esa señal vale más que cualquier rebaja.
 

@@ -2,6 +2,7 @@
 title: "Por qué los inversores peninsulares eligen Tenerife y no otras zonas de España"
 description: "Tenerife ofrece una combinación de fiscalidad, rentabilidad y demanda que pocas zonas de España pueden igualar. Esto es lo que mueve el capital peninsular hacia la isla."
 pubDate: 2026-06-01
+updatedDate: 2026-12-23
 pillar: "Inversión"
 audience: "Inversor"
 readingTime: 5
@@ -16,7 +17,7 @@ No es casualidad. Es una combinación de factores que pocas zonas de España pue
 
 Canarias tiene un régimen fiscal especial que el resto de España no tiene.
 
-El IGIC, que es el equivalente canario al IVA, se sitúa en el 7% frente al 21% de la península. Eso tiene un impacto directo en el coste de adquisición y en la estructura fiscal de cualquier operación inmobiliaria.
+La vivienda de segunda mano paga ITP, y el tipo general en Canarias es del 6,5%, [de los más bajos del régimen común](/blog/itp-canarias-coste-fiscal-npl). La vivienda nueva paga IGIC, con un tipo general del 7%, frente al [10% de IVA en la península](https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/compro-vivienda-tengo-que-pagar-itp.html).
 
 Para un inversor que opera con volumen, ese diferencial no es un detalle. Es una ventaja competitiva real.
 

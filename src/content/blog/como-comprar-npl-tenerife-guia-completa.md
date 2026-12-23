@@ -2,6 +2,7 @@
 title: "Cómo comprar un NPL en Tenerife: guía completa paso a paso"
 description: "Guía completa para comprar activos NPL en Tenerife. Proceso, due diligence, negociación con fondos y errores que evitar. Escrita por un especialista con operaciones reales."
 pubDate: 2026-06-05
+updatedDate: 2026-12-23
 pillar: "Inversión"
 audience: "Inversor"
 readingTime: 8
@@ -32,7 +33,7 @@ Tres factores hacen de Canarias un mercado con oportunidades reales para el inve
 
 **Rentabilidad que soporta el riesgo.** La rentabilidad bruta media en Canarias es del 5,8% en el segundo trimestre de 2026, según Fotocasa. Para un inversor que adquiere un activo con descuento sobre la deuda, el potencial de rentabilidad final es significativamente superior.
 
-**Fiscalidad diferencial.** El IGIC canario es del 7%, frente al IVA peninsular del 21%. En operaciones de cierto volumen, ese diferencial tiene impacto real en la estructura de la operación.
+**Fiscalidad diferencial.** La vivienda de segunda mano no paga IGIC: paga ITP, y en Canarias el tipo general es del 6,5%, de los más bajos del régimen común. Ese tipo cambia el coste de cerrar la operación. Lo explico en [ITP en Canarias: el coste fiscal de un NPL](/blog/itp-canarias-coste-fiscal-npl).
 
 ## El proceso de compra de un NPL en Tenerife: fase a fase
 

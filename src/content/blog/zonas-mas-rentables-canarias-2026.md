@@ -2,6 +2,7 @@
 title: "Qué zonas de Canarias dan más rentabilidad en 2026"
 description: "Análisis de rentabilidad inmobiliaria por zonas en Canarias en 2026. Precios reales, rentabilidad bruta y qué municipios ofrecen mejor oportunidad para inversores."
 pubDate: 2026-04-30
+updatedDate: 2026-12-23
 pillar: "Inversión"
 audience: "Inversor"
 readingTime: 7
@@ -33,7 +34,7 @@ En Tenerife la división norte/sur es estructural y define dos tipos de inversi�
 
 La Laguna destaca como una de las mejores oportunidades en Tenerife en 2026. Precio de compra moderado, demanda de alquiler alta por presencia universitaria y mercado laboral activo. Los precios de venta han subido un 6,2% en el primer trimestre de 2026.
 
-El sur enfrenta un entorno regulatorio más restrictivo tras la nueva Ley de Vivienda de Canarias de 2024. Quien ya tenga licencia vigente se beneficia de precios hasta un 15% más altos que propiedades sin ella.
+El sur enfrenta un entorno regulatorio más restrictivo para el alquiler vacacional desde la [Ley 6/2025, de 10 de diciembre](https://boe.es/buscar/pdf/2025/BOE-A-2025-26358-consolidado.pdf), que regula el uso turístico de viviendas en toda Canarias. Las viviendas vacacionales ya habilitadas tienen, como norma general, cinco años para continuar en los términos de la ley. Quien ya tenga licencia vigente se beneficia de precios hasta un 15% más altos que propiedades sin ella.
 
 ## Análisis por zonas: *Gran Canaria*
 

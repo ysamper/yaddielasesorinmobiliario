@@ -2,6 +2,7 @@
 title: "Invertir en inmobiliaria en Tenerife en 2026: lo que necesitas saber antes de empezar"
 description: "Guía para inversores que quieren entrar en el mercado inmobiliario de Tenerife en 2026. Rentabilidades reales, zonas, tipos de activo y proceso desde dentro."
 pubDate: 2026-06-05
+updatedDate: 2026-12-23
 pillar: "Inversión"
 audience: "Inversor"
 readingTime: 7
@@ -18,9 +19,9 @@ Esta guía explica lo que realmente importa antes de invertir, con datos verific
 
 ### Fiscalidad que cambia el cálculo
 
-Canarias tiene el Régimen Económico y Fiscal canario, un marco tributario diferente al del resto de España. El IGIC, equivalente canario al IVA, se sitúa en el 7% frente al 21% peninsular.
+Canarias tiene el Régimen Económico y Fiscal canario, un marco tributario diferente al del resto de España. Lo que pagas al comprar depende del activo.
 
-Para una operación de compra de activo, ese diferencial tiene impacto directo en el coste de adquisición y en la estructura fiscal de la inversión. En operaciones de volumen, puede suponer decenas de miles de euros de diferencia.
+La vivienda de segunda mano paga ITP: el tipo general en Canarias es del 6,5%, [de los más bajos del régimen común](/blog/itp-canarias-coste-fiscal-npl). La vivienda nueva paga IGIC: el tipo general es del 7%, frente al [10% de IVA en la península](https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/compro-vivienda-tengo-que-pagar-itp.html). En una vivienda nueva de 300.000 euros, son 9.000 euros menos de ese impuesto.
 
 Además, la Zona Especial Canaria (ZEC) ofrece ventajas fiscales adicionales para empresas que operen en el archipiélago, lo que atrae capital empresarial y sostiene la demanda de activos comerciales y de oficinas.
 
