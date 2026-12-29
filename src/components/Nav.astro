@@ -1,20 +1,60 @@
 ---
+import { traducciones, type Idioma } from '../i18n/rutas';
+
+interface Props {
+  lang?: Idioma;
+}
+
+const { lang = 'es' } = Astro.props;
+
+const textos = {
+  es: {
+    inicio: '/',
+    abrir: 'Abrir menú',
+    enlaces: [
+      ['/#inversores', 'Inversores'],
+      ['/#como-funciona', 'Vendedores'],
+      ['/blog', 'Blog'],
+      ['/recursos', 'Recursos gratis'],
+      ['/webs-para-asesores', 'Para asesores y oficinas'],
+    ],
+    valoracion: ['/#valoracion', 'Valoración gratuita'],
+  },
+  en: {
+    inicio: '/en/',
+    abrir: 'Open menu',
+    enlaces: [
+      ['/en/#inversores', 'Investors'],
+      ['/en/#como-funciona', 'Sellers'],
+      ['/en/#por-que', 'Why me'],
+      ['/en/#resenas', 'Reviews'],
+      ['/en/#contacto', 'Contact'],
+    ],
+    valoracion: ['/en/#valoracion', 'Free valuation'],
+  },
+};
+const t = textos[lang];
+
+// Sin traducción de esta página, el selector lleva a la portada del otro idioma.
+const versiones = traducciones(Astro.url.pathname) ?? { es: '/', en: '/en/' };
+const otro = lang === 'en'
+  ? { idioma: 'es', texto: 'ES', nombre: 'ES: ver en español', href: versiones.es }
+  : { idioma: 'en', texto: 'EN', nombre: 'EN: view in English', href: versiones.en };
 ---
 <nav class="site-nav">
-  <a href="/" class="nav-brand">Yaddiel <span>Samper</span></a>
-  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+  <a href={t.inicio} class="nav-brand">Yaddiel <span>Samper</span></a>
+  <!-- Dos copias del selector: con el menú plegado queda en la barra; desplegado, al final. Así el foco sigue el orden visual. -->
+  <a href={otro.href} class="nav-lang nav-lang--barra" hreflang={otro.idioma} lang={otro.idioma} aria-label={otro.nombre}>{otro.texto}</a>
+  <button class="nav-toggle" aria-label={t.abrir} aria-expanded="false">
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
     <span class="nav-toggle-bar"></span>
   </button>
   <div class="nav-backdrop" id="nav-backdrop"></div>
   <div class="nav-actions">
-    <a href="/#inversores" class="nav-link">Inversores</a>
-    <a href="/#como-funciona" class="nav-link">Vendedores</a>
-    <a href="/blog" class="nav-link">Blog</a>
-    <a href="/recursos" class="nav-link">Recursos gratis</a>
-    <a href="/webs-para-asesores" class="nav-link">Para asesores y oficinas</a>
-    <a href="/#valoracion" class="nav-cta">Valoración gratuita</a>
+    {t.enlaces.map(([href, texto]) => <a href={href} class="nav-link">{texto}</a>)}
+    <a href={t.valoracion[0]} class="nav-cta">{t.valoracion[1]}</a>
+    <a href={otro.href} class="nav-lang nav-lang--menu" hreflang={otro.idioma} lang={otro.idioma} aria-label={otro.nombre}>{otro.texto}</a>
   </div>
 </nav>
 <script>

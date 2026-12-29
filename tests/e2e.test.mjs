@@ -344,3 +344,57 @@ test('medición: sin aceptar cookies no se envía ningún evento', { skip }, asy
 test('medición: un enlace interno no cuenta como contacto', { skip }, async () => {
   assert.deepEqual(await eventosAl('accepted', '/', pulsar('a[href^="/blog"]')), []);
 });
+
+test('idiomas: el selector se ve sin abrir el menú, mide 44 px y va y vuelve, en todos los anchos', { skip }, async () => {
+  for (const width of [375, 768, 1024, 1181, 1440]) {
+    const p = await page({ viewport: { width, height: 812 } });
+    await p.goto(base + '/');
+    const enlace = p.locator('.nav-lang:visible');
+    assert.equal(await enlace.count(), 1, `a ${width}px debe verse un solo selector`);
+    const caja = await enlace.boundingBox();
+    assert.ok(caja.width >= 44 && caja.height >= 44, `a ${width}px mide ${caja.width}×${caja.height}`);
+    assert.ok(caja.x >= 0 && caja.x + caja.width <= width, `a ${width}px se sale de la pantalla`);
+    await enlace.click();
+    assert.equal(new URL(p.url()).pathname, '/en/');
+    await p.locator('.nav-lang:visible').click();
+    assert.equal(new URL(p.url()).pathname, '/');
+    await p.context().close();
+  }
+});
+
+test('portada en inglés: sin scroll horizontal y con titular y botones en la primera pantalla', { skip }, async () => {
+  for (const width of [375, 768, 1440]) {
+    const p = await page({ viewport: { width, height: 812 } });
+    await p.goto(base + '/en/');
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(over <= 0, `a ${width}px sobra ${over}px`);
+    if (width === 375) {
+      await p.waitForTimeout(1500);
+      const box = await p.locator('.hero-actions a[href="#valoracion"]').boundingBox();
+      assert.ok(box.y + box.height <= 812, `los botones terminan en ${Math.round(box.y + box.height)} px`);
+    }
+    await p.context().close();
+  }
+});
+
+test('portada en inglés: sin privacidad avisa en inglés; con ella abre Lystos y se mide', { skip }, async () => {
+  const p = await page({ viewport: { width: 375, height: 812 } });
+  await p.goto(base + '/en/');
+  await p.locator('#valoracion button[type="submit"]').click();
+  assert.match(await p.locator('#privacy-error').innerText(), /accept the privacy policy/i);
+  assert.equal(await p.evaluate(() => document.activeElement?.id), 'privacy-consent');
+  await p.context().close();
+  const ev = await eventosAl('accepted', '/en/', async (q) => { await q.check('#privacy-consent'); await q.click('#valoracion button[type="submit"]'); });
+  assert.deepEqual(ev.map((e) => e[1]), ['solicitud_valoracion']);
+});
+
+test('cookies en inglés: el botón vuelve a mostrar el aviso, también en inglés', { skip }, async () => {
+  const p = await page();
+  await p.addInitScript(() => localStorage.setItem('cookie-consent-v1', JSON.stringify({ value: 'rejected' })));
+  await p.goto(base + '/en/cookies/');
+  assert.equal(await p.locator('#cookie-banner').isVisible(), false);
+  await p.click('#reset-cookie-consent');
+  assert.equal(await p.locator('#cookie-banner').isVisible(), true);
+  assert.match(await p.locator('#cookie-accept').innerText(), /accept/i);
+  await p.context().close();
+});

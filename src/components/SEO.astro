@@ -1,4 +1,6 @@
 ---
+import { traducciones, type Idioma } from '../i18n/rutas';
+
 interface Props {
   title: string;
   description: string;
@@ -8,6 +10,7 @@ interface Props {
   publishedAt?: Date;
   updatedAt?: Date;
   noindex?: boolean;
+  lang?: Idioma;
 }
 
 const {
@@ -18,24 +21,33 @@ const {
   canonical,
   publishedAt,
   updatedAt,
-  noindex = false
+  noindex = false,
+  lang = 'es'
 } = Astro.props;
 
 const siteUrl = 'https://yaddielasesorinmobiliario.com';
 const canonicalURL = canonical ?? new URL(Astro.url.pathname, siteUrl).toString();
+const versiones = noindex ? undefined : traducciones(Astro.url.pathname);
 const ogImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonicalURL} />}
+{versiones && (
+  <Fragment>
+    <link rel="alternate" hreflang="es" href={siteUrl + versiones.es} />
+    <link rel="alternate" hreflang="en" href={siteUrl + versiones.en} />
+    <link rel="alternate" hreflang="x-default" href={siteUrl + versiones.es} />
+  </Fragment>
+)}
 
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:locale" content="es_ES" />
-<meta property="og:site_name" content="Yaddiel Samper | Asesor Inmobiliario" />
+<meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+<meta property="og:site_name" content={lang === 'en' ? 'Yaddiel Samper | Real Estate Advisor' : 'Yaddiel Samper | Asesor Inmobiliario'} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />

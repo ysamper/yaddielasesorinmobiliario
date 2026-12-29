@@ -181,6 +181,26 @@ nav.site-nav.scrolled {
   box-shadow: 0 4px 16px rgba(139,58,43,0.2);
 }
 
+/* Selector de idioma */
+.nav-lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border-gold);
+  transition: color 0.3s var(--ease-out-expo);
+}
+.nav-lang:hover { color: var(--gold); }
+.nav-lang--barra { display: none; margin-left: auto; }
+.nav-lang--menu { margin-inline: -0.75rem; }
+
 /* Hamburger toggle */
 .nav-toggle {
   display: none;
@@ -1209,6 +1229,7 @@ section::after {
 .review-author-info strong { display: block; font-size: 0.85rem; font-weight: 500; color: var(--ink); }
 .review-author-info span { font-size: 0.75rem; color: var(--text-dim); }
 
+.reviews-nota { text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-dim); }
 .reviews-cta { text-align: center; margin-top: 2.5rem; }
 .reviews-cta a {
   font-size: 0.9375rem;
@@ -1522,8 +1543,10 @@ a.footer-contact-value:hover { color: var(--cream); }
   .diff-body { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 2rem; }
 }
 
-/* El menú completo necesita ~1110 px en una línea: por debajo se usa el menú lateral. */
-@media (max-width: 1120px) {
+/* El menú completo necesita ~1170 px en una línea: por debajo se usa el menú lateral. */
+@media (max-width: 1180px) {
+  .nav-lang--barra { display: inline-flex; }
+  .nav-lang--menu { display: none; }
   .nav-toggle { display: flex; }
   .nav-actions {
     position: fixed;

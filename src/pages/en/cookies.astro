@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+// Same date as /cookies/: this is its translation.
+const lastUpdate = 'December 2, 2026';
+---
+<BaseLayout lang="en" title="Cookie Policy | Yaddiel Samper" description="Cookie policy of the website yaddielasesorinmobiliario.com.">
+  <article class="article-wrap">
+    <div class="article-meta">
+      <span class="article-tag">Cookies</span>
+      <span class="article-date">Last updated: {lastUpdate}</span>
+    </div>
+    <h1 class="article-title">Cookie <em>policy</em></h1>
+    <p class="article-lead">Information about the cookies used by this website, in accordance with Article 22.2 of the Spanish LSSI-CE.</p>
+
+    <div class="article-body">
+      <h2>1. What are cookies?</h2>
+      <p>A cookie is a small text file that a website stores in the user's browser to keep information about their visit (preferences, session, statistics). Cookies do not personally identify the user unless the user has identified themselves voluntarily.</p>
+
+      <h2>2. Cookies we use</h2>
+      <p>This website uses a small set of cookies, classified by purpose:</p>
+
+      <h3>Technical cookies (necessary)</h3>
+      <p>They allow the website to work. They do not require consent. They include, among others:</p>
+      <ul>
+        <li>Session cookies from the hosting provider (Netlify) to deliver the content correctly.</li>
+        <li><code>cookie-consent-v1</code> (localStorage): stores whether you accepted or rejected cookies. Duration: persistent until you delete or revoke it.</li>
+      </ul>
+
+      <h3>Analytics cookies (consent required)</h3>
+      <p>They allow us to measure how the website is used in order to improve it. They are installed only if you have clicked "Accept" in the banner.</p>
+      <ul>
+        <li><strong>Google Analytics 4 (Google Ireland Ltd.):</strong> measures visits, page views, devices, duration and whether you click a contact link or submit a form, without recording what you type. The IP address is anonymised. Cookies installed: <code>_ga</code> (24 months), <code>_ga_ZC00RYF9RQ</code> (24 months). Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>. International transfer: USA, under standard contractual clauses and the EU-US Data Privacy Framework.</li>
+      </ul>
+
+      <h3>Advertising and measurement cookies (consent required)</h3>
+      <p>They allow us to measure advertising performance and build audiences for campaigns. They are installed only if you have clicked "Accept".</p>
+      <ul>
+        <li><strong>Meta Pixel (Meta Platforms Ireland Ltd.):</strong> measures conversions, retargeting and custom audiences for campaigns on Facebook and Instagram. Cookies installed: <code>_fbp</code> (90 days, identifies the browser for ad attribution), <code>_fbc</code> (90 days, stores the ad click ID when you arrive from an ad). Policy: <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>. International transfer: USA, under standard contractual clauses and the EU-US Data Privacy Framework.</li>
+      </ul>
+
+      <h3>Cookies from embedded third parties</h3>
+      <p>When third-party content is embedded, those services may install their own cookies when you interact with them:</p>
+      <ul>
+        <li><strong>Google Maps:</strong> when the office map loads, Google may install measurement and preference cookies. Policy: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+        <li><strong>Beehiiv:</strong> if you subscribe to the newsletter, Beehiiv may use cookies to manage your subscription. Policy: <a href="https://www.beehiiv.com/privacy" target="_blank" rel="noopener">beehiiv.com/privacy</a>.</li>
+        <li><strong>Lystos:</strong> when you click "Get my free valuation", Lystos may use cookies on its platform. Policy: <a href="https://lystos.com" target="_blank" rel="noopener">lystos.com</a>.</li>
+        <li><strong>Century 21:</strong> the linked property portal may install its own cookies.</li>
+      </ul>
+
+      <h2>3. Managing and withdrawing consent</h2>
+      <p><strong>You can change your decision at any time.</strong> Click the button to show the cookie banner again:</p>
+      <p><button type="button" id="reset-cookie-consent" class="btn-primary" style="margin: 0.5rem 0 1.5rem;">Change my cookie preference</button></p>
+      <script is:inline>
+        document.addEventListener('DOMContentLoaded', function() {
+          var btn = document.getElementById('reset-cookie-consent');
+          if (btn) btn.addEventListener('click', function() {
+            if (typeof window.resetCookieConsent === 'function') {
+              window.resetCookieConsent();
+              window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+            }
+          });
+        });
+      </script>
+      <p>You can also set your browser to accept, block or delete the cookies installed on your device:</p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647?hl=en" target="_blank" rel="noopener">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/en-US/kb/block-websites-storing-cookies-site-data-firefox" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/en-gb/guide/safari/sfri11471/mac" target="_blank" rel="noopener">Safari</a></li>
+        <li><a href="https://support.microsoft.com/en-gb/microsoft-edge" target="_blank" rel="noopener">Microsoft Edge</a></li>
+      </ul>
+      <p>Blocking certain cookies may affect how some parts of the website work.</p>
+
+      <h2>4. Changes to this policy</h2>
+      <p>This policy may be updated following changes in the law or in the integrated services. The current version will always be available on this page with the date of its last update.</p>
+
+      <h2>5. More information</h2>
+      <p>For more details about how your data is processed in general, see our <a href="/en/privacy/">privacy policy</a>. For any question, write to <a href="mailto:procesos.comercial@protonmail.com">procesos.comercial@protonmail.com</a>.</p>
+    </div>
+  </article>
+</BaseLayout>
