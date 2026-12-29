@@ -1,0 +1,353 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { textosRecursos } from '../i18n/recursos';
+import type { Idioma } from '../i18n/rutas';
+
+interface Props {
+  lang?: Idioma;
+}
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const t = textosRecursos[lang];
+---
+<BaseLayout
+  lang={lang}
+  title={t.metaTitulo}
+  description={t.metaDescripcion}>
+
+  <section class="page-section recursos-hero">
+    <div class="section-inner">
+      <div class="section-tag">{t.etiqueta}</div>
+      {en
+        ? <h1>Material for investors<br><em>who want to do it right.</em></h1>
+        : <h1>Materiales para el inversor<br><em>que quiere hacerlo bien.</em></h1>}
+      <p class="recursos-intro">{t.intro}</p>
+    </div>
+  </section>
+
+  <section class="page-section recursos-grid-section">
+    <div class="section-inner">
+      <div class="recursos-grid">
+
+        <div class="recurso-card">
+          <div class="recurso-badge">Checklist</div>
+          <h2 class="recurso-title">{t.checklistTitulo}</h2>
+          <p class="recurso-desc">{t.checklistTexto}</p>
+          <ul class="recurso-list">
+            <li>{t.checklist1}</li>
+            <li>{t.checklist2}</li>
+            <li>{t.checklist3}</li>
+            <li>{t.checklist4}</li>
+          </ul>
+          <div class="recurso-form-wrap">
+            <p class="recurso-form-label">{t.checklistEmail}</p>
+            <form
+              name="checklist-npl"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              action={t.checklistAccion}
+              class="recurso-form"
+            >
+              <input type="hidden" name="form-name" value="checklist-npl" />
+              <input type="hidden" name="recurso" value={t.checklistRecurso} />
+              <p style="display:none"><input name="bot-field" /></p>
+              <div class="form-row">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder={t.emailEjemplo}
+                  required
+                  class="recurso-input"
+                />
+                <button type="submit" class="recurso-btn">{t.checklistBoton}</button>
+              </div>
+              {en
+                ? <p class="form-legal">Downloading the resource does not subscribe you to the newsletter. More information in the <a href="/en/privacy/">privacy policy</a>.</p>
+                : <p class="form-legal">Descargar el recurso no te suscribe a la newsletter. Más información en la <a href="/privacidad/">política de privacidad</a>.</p>}
+            </form>
+          </div>
+        </div>
+
+        <div class="recurso-card">
+          <div class="recurso-badge recurso-badge--amber">{t.guiaEtiqueta}</div>
+          <h2 class="recurso-title">{t.guiaTitulo}</h2>
+          <p class="recurso-desc">{t.guiaTexto}</p>
+          <ul class="recurso-list">
+            <li>{t.guia1}</li>
+            <li>{t.guia2}</li>
+            <li>{t.guia3}</li>
+            <li>{t.guia4}</li>
+          </ul>
+          <div class="recurso-form-wrap">
+            <p class="recurso-form-label">{t.guiaEmail}</p>
+            <form
+              name="guia-errores"
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              action={t.guiaAccion}
+              class="recurso-form"
+            >
+              <input type="hidden" name="form-name" value="guia-errores" />
+              <input type="hidden" name="recurso" value={t.guiaRecurso} />
+              <p style="display:none"><input name="bot-field" /></p>
+              <div class="form-row">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder={t.emailEjemplo}
+                  required
+                  class="recurso-input"
+                />
+                <button type="submit" class="recurso-btn">{t.guiaBoton}</button>
+              </div>
+              {en
+                ? <p class="form-legal">Downloading the resource does not subscribe you to the newsletter. More information in the <a href="/en/privacy/">privacy policy</a>.</p>
+                : <p class="form-legal">Descargar el recurso no te suscribe a la newsletter. Más información en la <a href="/privacidad/">política de privacidad</a>.</p>}
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section recursos-about">
+    <div class="section-inner">
+      <div class="recursos-about-inner">
+        <div class="recursos-about-text">
+          <p class="section-tag">{t.porQueEtiqueta}</p>
+          {en
+            ? <h3>Three years closing deals.<br><em>Everything I learned, here.</em></h3>
+            : <h3>Tres años cerrando operaciones.<br><em>Todo lo que aprendí, aquí.</em></h3>}
+          <p>{t.porQue1}</p>
+          <p>{t.porQue2}</p>
+        </div>
+        <div class="recursos-about-stats">
+          <div class="about-stat">
+            <div class="about-stat-num">3x</div>
+            <div class="about-stat-label">{t.cifraPremio}</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">{t.cifraAnios}</div>
+            <div class="about-stat-label">{t.cifraAniosTexto}</div>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num">{t.cifraPuntos}</div>
+            <div class="about-stat-label">{t.cifraPuntosTexto}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .recursos-hero {
+      padding-block: 7rem 2rem;
+    }
+    .recursos-hero h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 1rem 0;
+      color: var(--ink);
+    }
+    .recursos-hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .recursos-intro {
+      font-size: 1.1rem;
+      color: var(--text-body);
+      max-width: 560px;
+      line-height: 1.6;
+    }
+    .recursos-grid-section {
+      padding-block: 1rem 4rem;
+    }
+    .recursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .recurso-card {
+      border: 1px solid var(--border-fine);
+      border-radius: 12px;
+      padding: 2rem;
+      background: var(--cream);
+      transition: border-color 0.3s;
+    }
+    .recurso-card:hover {
+      border-color: var(--border);
+    }
+    .recurso-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--gold-pale);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .recurso-badge--amber {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-warm);
+    }
+    .recurso-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+    .recurso-desc {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    .recurso-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+    }
+    .recurso-list li {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      padding: 5px 0 5px 1.4rem;
+      position: relative;
+      border-bottom: 1px solid var(--border-fine);
+    }
+    .recurso-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .recurso-form-wrap {
+      background: var(--cream-deep);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+    .recurso-form-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin: 0 0 0.75rem;
+    }
+    .form-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .recurso-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      min-height: 44px;
+      border: 1px solid var(--cream-dark);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: var(--cream);
+      color: var(--ink);
+    }
+    .recurso-input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+      border-color: var(--gold);
+    }
+    .recurso-input:focus:not(:focus-visible) {
+      outline: none;
+      border-color: var(--gold);
+    }
+    .recurso-btn {
+      padding: 12px 18px;
+      min-height: 44px;
+      background: var(--gold);
+      color: var(--cream);
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'Outfit', sans-serif;
+      transition: background 0.3s;
+    }
+    .recurso-btn:hover {
+      background: var(--gold-light);
+    }
+    .form-legal {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin: 8px 0 0;
+    }
+    .recursos-about {
+      background: var(--cream-deep);
+      padding-block: 3rem;
+    }
+    .recursos-about-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 3rem;
+      align-items: center;
+    }
+    .recursos-about-text h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.3;
+      margin: 0.5rem 0 1rem;
+      color: var(--ink);
+    }
+    .recursos-about-text h3 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .recursos-about-text p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+    .recursos-about-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 200px;
+    }
+    .about-stat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .about-stat-label {
+      font-size: 0.82rem;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+    @media (max-width: 640px) {
+      .recursos-about-inner {
+        grid-template-columns: 1fr;
+      }
+      .recursos-about-stats {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    }
+  </style>
+</BaseLayout>

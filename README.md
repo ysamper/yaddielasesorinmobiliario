@@ -5,6 +5,7 @@ Web personal de Yaddiel Samper, asesor inmobiliario en Canarias. Construida en A
 ## Estructura
 
 - `src/pages/index.astro` y `src/pages/en/index.astro`: portada en español y en inglés. Las dos usan `src/components/Home.astro`; los textos están en `src/i18n/home.ts`.
+- Recursos y webs para asesores siguen el mismo esquema: `src/components/Recursos.astro` y `WebsParaAsesores.astro`, con sus textos en `src/i18n/`. Los dos PDF en inglés se generan con `node scripts/pdf-recursos-en.mjs`.
 - `src/pages/en/`: páginas en inglés. Al traducir otra, añade el par a `src/i18n/rutas.ts` (de ahí salen el selector ES/EN y las etiquetas hreflang).
 - `src/pages/blog/`: listado de blog y rutas dinámicas por slug.
 - `src/content/blog/`: posts en Markdown. Cada `.md` es un post.

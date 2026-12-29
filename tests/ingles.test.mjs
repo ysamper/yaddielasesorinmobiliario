@@ -6,7 +6,9 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const distUrl = (p) => new URL(`../dist/${p}`, import.meta.url);
 const SITE = 'https://yaddielasesorinmobiliario.com';
-const PARES = [['/', '/en/'], ['/privacidad/', '/en/privacy/'], ['/cookies/', '/en/cookies/'], ['/aviso-legal/', '/en/legal-notice/']];
+const PARES = [['/', '/en/'], ['/privacidad/', '/en/privacy/'], ['/cookies/', '/en/cookies/'], ['/aviso-legal/', '/en/legal-notice/'],
+  ['/recursos/', '/en/resources/'], ['/webs-para-asesores/', '/en/websites-for-agents/']];
+const GRACIAS = ['/en/thank-you/', '/en/websites-for-agents/thank-you/'];
 const read = (ruta) => {
   const url = distUrl(`${ruta.slice(1)}index.html`);
   assert.ok(existsSync(url), `falta la página ${ruta}`);
@@ -31,7 +33,7 @@ test('cada página con traducción apunta a las dos versiones y a sí misma como
 });
 
 test('una página sin traducción no anuncia versión inglesa y su selector lleva a la portada en inglés', () => {
-  for (const ruta of ['/blog/', '/recursos/', '/webs-para-asesores/']) {
+  for (const ruta of ['/blog/', '/gracias/', '/webs-para-asesores/gracias/']) {
     const html = read(ruta);
     assert.deepEqual(alternates(html), {}, ruta);
     assert.ok(selector(html).length > 0, `${ruta}: falta el selector`);
@@ -59,7 +61,7 @@ test('las páginas en inglés están en el sitemap', () => {
 });
 
 test('no queda español en las páginas en inglés', () => {
-  for (const [, en] of PARES) {
+  for (const en of [...PARES.map((p) => p[1]), ...GRACIAS]) {
     const html = read(en);
     // La política de privacidad cita nombres oficiales en español: ahí se revisa solo lo común.
     const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
@@ -73,9 +75,10 @@ test('no queda español en las páginas en inglés', () => {
 });
 
 test('lo que sigue en español se avisa: todo enlace desde /en/ a una página en español lo dice', () => {
-  for (const [, en] of PARES) {
+  for (const en of [...PARES.map((p) => p[1]), ...GRACIAS]) {
     for (const [, attrs, contenido] of read(en).matchAll(/<a ([^>]*href="\/(?!en\/)[^"]*"[^>]*)>([\s\S]*?)<\/a>/g)) {
       if (attrs.includes('nav-lang')) continue;
+      if (/href="\/(npl-due-diligence-checklist-canary-islands|5-mistakes-investors-make-with-funds-in-spain)\.pdf"/.test(attrs)) continue; // PDF en inglés
       assert.match(attrs, /hreflang="es"/, attrs);
       assert.match(text(contenido), /in Spanish/, attrs);
     }
@@ -107,7 +110,49 @@ test('portada en inglés: la valoración exige privacidad y enlaza la política 
 test('páginas legales en inglés: mismos apartados y mismos enlaces externos que en español', () => {
   const cuerpo = (h) => h.slice(h.indexOf('<article'), h.indexOf('</article>'));
   const forma = (h) => (cuerpo(h).match(/<(h1|h2|h3|li|p|code|button)[\s>]/g) ?? []).map((s) => s.slice(1, -1));
-  for (const [es, en] of PARES.slice(2)) assert.deepEqual(forma(read(en)), forma(read(es)), en);
+  for (const [es, en] of PARES.slice(2, 4)) assert.deepEqual(forma(read(en)), forma(read(es)), en);
   assert.match(text(read('/en/legal-notice/')), /61439429N/);
   assert.deepEqual(cuerpo(read('/en/cookies/')).match(/<code>[^<]+/g), cuerpo(read('/cookies/')).match(/<code>[^<]+/g));
+});
+
+test('recursos y webs para asesores en inglés: misma estructura que en español', () => {
+  const forma = (h) => (h.slice(h.indexOf('<main'), h.indexOf('</main>'))
+    .match(/<(h1|h2|h3|li|p|input|select|option|textarea|button|dt|dd|tr|td)[\s>]/g) ?? []).map((x) => x.slice(1, -1));
+  for (const [es, en] of PARES.slice(4)) assert.deepEqual(forma(read(en)), forma(read(es)), en);
+});
+
+test('formularios en inglés: mismo formulario de Netlify y mismos campos que en español', () => {
+  // Netlify guarda las respuestas por nombre de formulario: si cambian los campos, se pierden datos.
+  const forms = (h) => Object.fromEntries((h.match(/<form[^>]*data-netlify[\s\S]*?<\/form>/g) ?? []).map((f) => [
+    f.match(/<form[^>]* name="([^"]+)"/)[1], [...f.replace(/<form[^>]*>/, '').matchAll(/ name="([^"]+)"/g)].map((m) => m[1])]));
+  const acciones = { 'checklist-npl': '/en/thank-you/?recurso=checklist', 'guia-errores': '/en/thank-you/?recurso=guia', 'webs-asesores': '/en/websites-for-agents/thank-you/' };
+  for (const [es, en] of PARES.slice(4)) {
+    const html = read(en);
+    assert.deepEqual(forms(html), forms(read(es)), en);
+    for (const nombre of Object.keys(forms(html))) {
+      const form = html.match(new RegExp(`<form[^>]* name="${nombre}"[\\s\\S]*?</form>`))[0];
+      assert.ok(form.includes(`action="${acciones[nombre]}"`), nombre);
+      assert.ok(form.includes(`name="form-name" value="${nombre}"`), nombre);
+      assert.match(form, /href="\/en\/privacy\/"/, nombre);
+    }
+  }
+});
+
+test('webs para asesores en inglés: mismos precios y mismas cifras medidas', () => {
+  const es = text(read('/webs-para-asesores/')), en = text(read('/en/websites-for-agents/'));
+  for (const [a, b] of [['550 €', '€550'], ['1.200 €', '€1,200'], ['50 €/mes', '€50/month'], ['120 €/mes', '€120/month'], ['45 €/h', '€45/hour']]) {
+    assert.ok(es.includes(a), a); assert.ok(en.includes(b), b);
+  }
+  assert.match(en, /IGIC \(7%\)/);
+  assert.match(en, /clients in Spain/i, 'los precios son los de España');
+  const cifras = (h) => [...h.matchAll(/data-metric="[^"]+"[^>]*>\s*(\d+)/g)].map((m) => m[1]);
+  assert.deepEqual(cifras(read('/en/websites-for-agents/')), cifras(read('/webs-para-asesores/')));
+});
+
+test('las páginas de gracias en inglés no se indexan ni salen en el sitemap', () => {
+  const sitemap = readFileSync(distUrl('sitemap-0.xml'), 'utf8');
+  for (const ruta of GRACIAS) {
+    assert.match(read(ruta), /<meta name="robots" content="noindex/, ruta);
+    assert.ok(!sitemap.includes(ruta), ruta);
+  }
 });

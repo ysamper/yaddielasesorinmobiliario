@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// Archivos de public/, generados con scripts/pdf-recursos-en.mjs.
+const recursos = {
+  checklist: { archivo: 'npl-due-diligence-checklist-canary-islands.pdf', titulo: 'The NPL due diligence checklist' },
+  guia: { archivo: '5-mistakes-investors-make-with-funds-in-spain.pdf', titulo: 'The guide to the 5 mistakes' },
+};
+---
+<BaseLayout
+  lang="en"
+  title="Download your resource | Yaddiel Samper"
+  description="Thank you. Your resource is ready to download."
+  noindex>
+
+  <section class="gracias">
+    <div class="section-inner">
+      <div class="gracias-marca" aria-hidden="true">✓</div>
+      <h1>Your resource is ready.</h1>
+      <p><span id="recurso-titulo">Your document</span> should start downloading automatically. If it does not, use the button below.</p>
+      <a id="download-btn" class="btn-primary" href={`/${recursos.checklist.archivo}`} download>Download now</a>
+      <noscript>
+        <p>If you asked for the guide, <a href={`/${recursos.guia.archivo}`} download>download the guide to the 5 mistakes here</a>.</p>
+      </noscript>
+      <div class="gracias-articulos">
+        <p>While you have the document, these articles can help you. They are in Spanish:</p>
+        <a href="/blog/como-comprar-npl-tenerife-guia-completa" hreflang="es">→ How to buy an NPL in Tenerife: complete guide (in Spanish)</a>
+        <a href="/blog/error-mas-caro-inversor-negociar-fondo" hreflang="es">→ The most expensive mistake before negotiating with a fund (in Spanish)</a>
+        <a href="/blog/invertir-inmobiliaria-tenerife-2026" hreflang="es">→ Investing in real estate in Tenerife in 2026 (in Spanish)</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ recursos }}>
+    const pedido = new URLSearchParams(window.location.search).get('recurso');
+    const recurso = pedido === 'guia' ? recursos.guia : recursos.checklist;
+    const btn = document.getElementById('download-btn');
+    btn.href = '/' + recurso.archivo;
+    document.getElementById('recurso-titulo').textContent = recurso.titulo;
+    // Solo se descarga solo si se llega desde un formulario.
+    if (pedido) setTimeout(() => btn.click(), 800);
+  </script>
+  <style>
+    .gracias { padding: 8rem 3rem 5rem; min-height: 60vh; }
+    .gracias .section-inner { text-align: center; max-width: 560px; margin: 0 auto; }
+    .gracias-marca { width: 64px; height: 64px; background: var(--gold-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.8rem; color: var(--gold); }
+    .gracias h1 { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 500; margin-bottom: 1rem; color: var(--ink); }
+    .gracias p { color: var(--text-body); line-height: 1.6; margin-bottom: 2rem; }
+    .gracias-articulos { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--border-fine); text-align: left; }
+    .gracias-articulos p { font-size: 0.9rem; margin-bottom: 0.5rem; }
+    .gracias-articulos a { display: block; padding: 0.65rem 0; font-size: 0.9rem; color: var(--gold); text-decoration: none; }
+    .gracias-articulos a:hover { text-decoration: underline; }
+    @media (max-width: 768px) { .gracias { padding: 7rem 1.25rem 4rem; } }
+  </style>
+</BaseLayout>

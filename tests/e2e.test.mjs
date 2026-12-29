@@ -365,7 +365,11 @@ test('idiomas: el selector se ve sin abrir el menú, mide 44 px y va y vuelve, e
 test('portada en inglés: sin scroll horizontal y con titular y botones en la primera pantalla', { skip }, async () => {
   for (const width of [375, 768, 1440]) {
     const p = await page({ viewport: { width, height: 812 } });
-    await p.goto(base + '/en/');
+    for (const ruta of ['/en/resources/', '/en/thank-you/', '/en/websites-for-agents/', '/en/websites-for-agents/thank-you/', '/en/']) {
+      await p.goto(base + ruta);
+      const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(sobra <= 0, `${ruta} a ${width}px sobra ${sobra}px`);
+    }
     const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(over <= 0, `a ${width}px sobra ${over}px`);
     if (width === 375) {
@@ -397,4 +401,46 @@ test('cookies en inglés: el botón vuelve a mostrar el aviso, también en ingl�
   assert.equal(await p.locator('#cookie-banner').isVisible(), true);
   assert.match(await p.locator('#cookie-accept').innerText(), /accept/i);
   await p.context().close();
+});
+
+test('recursos en inglés: cada formulario lleva a su PDF en inglés, que se descarga solo', { skip }, async () => {
+  for (const [recurso, archivo, texto] of [
+    ['checklist', 'npl-due-diligence-checklist-canary-islands.pdf', /checklist/i],
+    ['guia', '5-mistakes-investors-make-with-funds-in-spain.pdf', /mistakes/i]]) {
+    const p = await page();
+    await p.goto(base + '/en/resources/');
+    const accion = await p.locator(`form[action$="recurso=${recurso}"]`).getAttribute('action');
+    const [descarga] = await Promise.all([p.waitForEvent('download'), p.goto(base + accion)]);
+    assert.equal(descarga.suggestedFilename(), archivo);
+    assert.equal((await readFile(await descarga.path())).subarray(0, 5).toString(), '%PDF-');
+    assert.match(await p.locator('#download-btn').getAttribute('href'), new RegExp(archivo));
+    assert.match(await p.locator('h1 + p').innerText(), texto);
+    await p.context().close();
+  }
+});
+
+test('menú en inglés: cada enlace cabe en una línea, también al ancho mínimo de escritorio', { skip }, async () => {
+  for (const width of [375, 1181, 1440]) {
+    const p = await page({ viewport: { width, height: 900 } });
+    await p.goto(base + '/en/');
+    if (await p.isVisible('.nav-toggle')) { await p.click('.nav-toggle'); await p.waitForTimeout(500); }
+    const r = await p.evaluate(() => {
+      const items = [...document.querySelectorAll('.nav-link, .nav-cta')];
+      const lineas = (el) => { const g = document.createRange(); g.selectNodeContents(el); return new Set([...g.getClientRects()].map((c) => Math.round(c.top))).size; };
+      return { partidos: items.filter((e) => lineas(e) > 1).map((e) => e.textContent), hrefs: items.map((e) => e.getAttribute('href')),
+        derecha: Math.max(...items.map((e) => e.getBoundingClientRect().right)) };
+    });
+    assert.deepEqual(r.partidos, [], `a ${width}px`);
+    assert.ok(r.derecha <= width, `a ${width}px`);
+    for (const h of ['/en/resources/', '/en/websites-for-agents/']) assert.ok(r.hrefs.includes(h), h);
+    await p.context().close();
+  }
+});
+
+test('medición: los formularios en inglés envían los mismos eventos', { skip }, async () => {
+  const casos = [['descarga_checklist', '/en/resources/', descargar('checklist-npl')], ['descarga_guia', '/en/resources/', descargar('guia-errores')],
+    ['solicitud_web_asesor', '/en/websites-for-agents/', async (p) => {
+      await p.fill('#wa-nombre', 'Test'); await p.fill('#wa-email', 'test@example.com');
+      await p.check('#wa-privacidad'); await p.click('form[name="webs-asesores"] button[type="submit"]'); }]];
+  for (const [nombre, ruta, accion] of casos) assert.deepEqual((await eventosAl('accepted', ruta, accion)).map((e) => e[1]), [nombre]);
 });

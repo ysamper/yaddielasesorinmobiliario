@@ -7,6 +7,8 @@ const PARES: Record<Idioma, string>[] = [
   { es: '/privacidad/', en: '/en/privacy/' },
   { es: '/cookies/', en: '/en/cookies/' },
   { es: '/aviso-legal/', en: '/en/legal-notice/' },
+  { es: '/recursos/', en: '/en/resources/' },
+  { es: '/webs-para-asesores/', en: '/en/websites-for-agents/' },
 ];
 
 export function traducciones(pathname: string): Record<Idioma, string> | undefined {

@@ -374,7 +374,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
     </div>
   </section>
 
-  {!en && (
+  {en ? (
+  <aside class="peer-line" aria-label="Service for agents">
+    <p>Are you an agent who needs a website like this one? <a href="/en/websites-for-agents/">I build it for you &rarr;</a></p>
+  </aside>
+  ) : (
   <aside class="peer-line" aria-label="Servicio para asesores">
     <p>¿Eres asesor y necesitas una web como esta? <a href="/webs-para-asesores">Te la hago yo &rarr;</a></p>
   </aside>
