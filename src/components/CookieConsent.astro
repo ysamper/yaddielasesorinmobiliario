@@ -1,18 +1,27 @@
 ---
 // Banner de consentimiento RGPD/LSSI-CE
 // Integrado con Google Consent Mode v2 (GA4)
+import type { Idioma } from '../i18n/rutas';
+
+interface Props {
+  lang?: Idioma;
+}
+
+const en = Astro.props.lang === 'en';
 ---
-<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+<div id="cookie-banner" class="cookie-banner" role="dialog" aria-live="polite" aria-label={en ? 'Cookie notice' : 'Aviso de cookies'} hidden>
   <div class="cookie-banner-inner">
     <div class="cookie-banner-text">
-      <p class="cookie-title">Tu privacidad importa</p>
-      <p class="cookie-body">
+      <p class="cookie-title">{en ? 'Your privacy matters' : 'Tu privacidad importa'}</p>
+      {en
+        ? <p class="cookie-body">We use our own and third-party cookies (Google Analytics and Meta) to analyse how the site is used and measure our advertising. More in <a href="/en/cookies/">cookies</a> and <a href="/en/privacy/">privacy</a>.</p>
+        : <p class="cookie-body">
         Usamos cookies propias y de terceros (Google Analytics y Meta) para analizar el uso del sitio y medir nuestra publicidad. Más en <a href="/cookies">cookies</a> y <a href="/privacidad">privacidad</a>.
-      </p>
+      </p>}
     </div>
     <div class="cookie-banner-actions">
-      <button type="button" id="cookie-reject" class="cookie-btn cookie-btn-ghost">Rechazar</button>
-      <button type="button" id="cookie-accept" class="cookie-btn cookie-btn-primary">Aceptar</button>
+      <button type="button" id="cookie-reject" class="cookie-btn cookie-btn-ghost">{en ? 'Reject' : 'Rechazar'}</button>
+      <button type="button" id="cookie-accept" class="cookie-btn cookie-btn-primary">{en ? 'Accept' : 'Aceptar'}</button>
     </div>
   </div>
 </div>

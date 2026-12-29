@@ -344,3 +344,103 @@ test('medición: sin aceptar cookies no se envía ningún evento', { skip }, asy
 test('medición: un enlace interno no cuenta como contacto', { skip }, async () => {
   assert.deepEqual(await eventosAl('accepted', '/', pulsar('a[href^="/blog"]')), []);
 });
+
+test('idiomas: el selector se ve sin abrir el menú, mide 44 px y va y vuelve, en todos los anchos', { skip }, async () => {
+  for (const width of [375, 768, 1024, 1181, 1440]) {
+    const p = await page({ viewport: { width, height: 812 } });
+    await p.goto(base + '/');
+    const enlace = p.locator('.nav-lang:visible');
+    assert.equal(await enlace.count(), 1, `a ${width}px debe verse un solo selector`);
+    const caja = await enlace.boundingBox();
+    assert.ok(caja.width >= 44 && caja.height >= 44, `a ${width}px mide ${caja.width}×${caja.height}`);
+    assert.ok(caja.x >= 0 && caja.x + caja.width <= width, `a ${width}px se sale de la pantalla`);
+    await enlace.click();
+    assert.equal(new URL(p.url()).pathname, '/en/');
+    await p.locator('.nav-lang:visible').click();
+    assert.equal(new URL(p.url()).pathname, '/');
+    await p.context().close();
+  }
+});
+
+test('portada en inglés: sin scroll horizontal y con titular y botones en la primera pantalla', { skip }, async () => {
+  for (const width of [375, 768, 1440]) {
+    const p = await page({ viewport: { width, height: 812 } });
+    for (const ruta of ['/en/resources/', '/en/thank-you/', '/en/websites-for-agents/', '/en/websites-for-agents/thank-you/', '/en/']) {
+      await p.goto(base + ruta);
+      const sobra = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(sobra <= 0, `${ruta} a ${width}px sobra ${sobra}px`);
+    }
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(over <= 0, `a ${width}px sobra ${over}px`);
+    if (width === 375) {
+      await p.waitForTimeout(1500);
+      const box = await p.locator('.hero-actions a[href="#valoracion"]').boundingBox();
+      assert.ok(box.y + box.height <= 812, `los botones terminan en ${Math.round(box.y + box.height)} px`);
+    }
+    await p.context().close();
+  }
+});
+
+test('portada en inglés: sin privacidad avisa en inglés; con ella abre Lystos y se mide', { skip }, async () => {
+  const p = await page({ viewport: { width: 375, height: 812 } });
+  await p.goto(base + '/en/');
+  await p.locator('#valoracion button[type="submit"]').click();
+  assert.match(await p.locator('#privacy-error').innerText(), /accept the privacy policy/i);
+  assert.equal(await p.evaluate(() => document.activeElement?.id), 'privacy-consent');
+  await p.context().close();
+  const ev = await eventosAl('accepted', '/en/', async (q) => { await q.check('#privacy-consent'); await q.click('#valoracion button[type="submit"]'); });
+  assert.deepEqual(ev.map((e) => e[1]), ['solicitud_valoracion']);
+});
+
+test('cookies en inglés: el botón vuelve a mostrar el aviso, también en inglés', { skip }, async () => {
+  const p = await page();
+  await p.addInitScript(() => localStorage.setItem('cookie-consent-v1', JSON.stringify({ value: 'rejected' })));
+  await p.goto(base + '/en/cookies/');
+  assert.equal(await p.locator('#cookie-banner').isVisible(), false);
+  await p.click('#reset-cookie-consent');
+  assert.equal(await p.locator('#cookie-banner').isVisible(), true);
+  assert.match(await p.locator('#cookie-accept').innerText(), /accept/i);
+  await p.context().close();
+});
+
+test('recursos en inglés: cada formulario lleva a su PDF en inglés, que se descarga solo', { skip }, async () => {
+  for (const [recurso, archivo, texto] of [
+    ['checklist', 'npl-due-diligence-checklist-canary-islands.pdf', /checklist/i],
+    ['guia', '5-mistakes-investors-make-with-funds-in-spain.pdf', /mistakes/i]]) {
+    const p = await page();
+    await p.goto(base + '/en/resources/');
+    const accion = await p.locator(`form[action$="recurso=${recurso}"]`).getAttribute('action');
+    const [descarga] = await Promise.all([p.waitForEvent('download'), p.goto(base + accion)]);
+    assert.equal(descarga.suggestedFilename(), archivo);
+    assert.equal((await readFile(await descarga.path())).subarray(0, 5).toString(), '%PDF-');
+    assert.match(await p.locator('#download-btn').getAttribute('href'), new RegExp(archivo));
+    assert.match(await p.locator('h1 + p').innerText(), texto);
+    await p.context().close();
+  }
+});
+
+test('menú en inglés: cada enlace cabe en una línea, también al ancho mínimo de escritorio', { skip }, async () => {
+  for (const width of [375, 1181, 1440]) {
+    const p = await page({ viewport: { width, height: 900 } });
+    await p.goto(base + '/en/');
+    if (await p.isVisible('.nav-toggle')) { await p.click('.nav-toggle'); await p.waitForTimeout(500); }
+    const r = await p.evaluate(() => {
+      const items = [...document.querySelectorAll('.nav-link, .nav-cta')];
+      const lineas = (el) => { const g = document.createRange(); g.selectNodeContents(el); return new Set([...g.getClientRects()].map((c) => Math.round(c.top))).size; };
+      return { partidos: items.filter((e) => lineas(e) > 1).map((e) => e.textContent), hrefs: items.map((e) => e.getAttribute('href')),
+        derecha: Math.max(...items.map((e) => e.getBoundingClientRect().right)) };
+    });
+    assert.deepEqual(r.partidos, [], `a ${width}px`);
+    assert.ok(r.derecha <= width, `a ${width}px`);
+    for (const h of ['/en/resources/', '/en/websites-for-agents/']) assert.ok(r.hrefs.includes(h), h);
+    await p.context().close();
+  }
+});
+
+test('medición: los formularios en inglés envían los mismos eventos', { skip }, async () => {
+  const casos = [['descarga_checklist', '/en/resources/', descargar('checklist-npl')], ['descarga_guia', '/en/resources/', descargar('guia-errores')],
+    ['solicitud_web_asesor', '/en/websites-for-agents/', async (p) => {
+      await p.fill('#wa-nombre', 'Test'); await p.fill('#wa-email', 'test@example.com');
+      await p.check('#wa-privacidad'); await p.click('form[name="webs-asesores"] button[type="submit"]'); }]];
+  for (const [nombre, ruta, accion] of casos) assert.deepEqual((await eventosAl('accepted', ruta, accion)).map((e) => e[1]), [nombre]);
+});

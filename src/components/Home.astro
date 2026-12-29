@@ -1,0 +1,402 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { textosHome } from '../i18n/home';
+import type { Idioma } from '../i18n/rutas';
+
+interface Props {
+  lang?: Idioma;
+}
+
+const { lang = 'es' } = Astro.props;
+const en = lang === 'en';
+const t = textosHome[lang];
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+<BaseLayout
+  lang={lang}
+  title={t.metaTitulo}
+  description={t.metaDescripcion}>
+
+  <div class="home">
+  <!-- ===== HERO — Editorial split: titular a la izquierda, foto a la derecha ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-parallax-wrap">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">{t.heroEtiqueta}</p>
+          <h1 class="hero-headline">
+            <span class="hero-line">{t.heroTitular1}</span>
+            <em class="hero-line">{t.heroTitular2}</em>
+          </h1>
+          <p class="hero-sub">{t.heroTexto}</p>
+          <div class="hero-actions">
+            <a href="#inversores" class="btn-primary">{t.heroInversor}</a>
+            <a href="#valoracion" class="btn-ghost">{t.heroVender} <span class="btn-arrow">&rarr;</span></a>
+          </div>
+          {en
+            ? <p class="hero-direct">Prefer to talk now? <a href="https://wa.me/34679891027" target="_blank" rel="noopener">WhatsApp</a> or <a href="tel:+34679891027">call me</a>.</p>
+            : <p class="hero-direct">¿Prefieres hablar ya? <a href="https://wa.me/34679891027" target="_blank" rel="noopener">WhatsApp</a> o <a href="tel:+34679891027">llámame</a>.</p>}
+        </div>
+        <div class="hero-photo-col">
+          <div class="hero-photo-wrap">
+            <picture>
+              <source srcset="/yaddiel-samper.webp" type="image/webp" />
+              <img src="/yaddiel-samper.jpg" alt={t.fotoAlt} class="hero-img" width="380" height="480" loading="eager" fetchpriority="high" />
+            </picture>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-line"></span>
+    </div>
+  </section>
+
+  <!-- ===== STATS — Dos cifras con jerarquía: el 3x manda ===== -->
+  <div class="stats" id="stats">
+    <div class="stats-inner reveal">
+      <div class="stat stat--lead">
+        <div class="stat-num">3x</div>
+        <div class="stat-label">{t.cifraPremio}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">{t.cifraAnios}</div>
+        <div class="stat-label">{t.cifraAniosTexto}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== INVESTORS — Columna fija con la isla; ficha de operación y lista de puntos ===== -->
+  <section id="inversores" class="sect-investors">
+    <div class="section-inner sect-investors-layout">
+      <div class="inv-sticky-col">
+        <div class="section-tag reveal">{t.invEtiqueta}</div>
+        <h2 class="section-title reveal">{t.invTitulo}</h2>
+        <p class="section-intro reveal">{t.invIntro}</p>
+        <!-- Firma de la página: curvas de nivel reales de Tenerife (scripts/isla-tenerife.mjs). Solo aquí. -->
+        <img class="inv-isla reveal" src="/isla-tenerife.svg" alt="" width="244" height="204" loading="lazy" decoding="async" />
+        <div class="inv-sticky-cta reveal">
+          <a href="https://calendly.com/ysl-yaddielsamper/consulta-gratuita-de-30min" target="_blank" rel="noopener" class="btn-primary">{t.invBoton}</a>
+        </div>
+      </div>
+      <div class="inv-scroll-col">
+        <!-- Ficha de operación: solo datos del artículo del 6 de junio de 2026. No dice que esté cerrada. -->
+        <article class="op-ficha reveal" aria-labelledby="op-ficha-titulo">
+          <header class="op-ficha-head">
+            <h3 class="op-ficha-label" id="op-ficha-titulo">{t.fichaEtiqueta}</h3>
+            <time class="op-ficha-fecha" datetime="2026-06">{t.fichaFecha}</time>
+          </header>
+          <p class="op-ficha-importe">{t.fichaImporte}</p>
+          <ul class="op-ficha-partes">
+            <li>{t.fichaComprador}</li>
+            <li>{t.fichaVendedor}</li>
+          </ul>
+          <a class="op-ficha-link" href="/blog/nadie-te-cuenta-operacion-850000-euros" hreflang={en ? 'es' : undefined}>{t.fichaEnlace} <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <ul class="inv-points">
+          <li class="inv-point reveal">
+            <h3 class="inv-point-title">{t.punto1Titulo}</h3>
+            <p class="inv-point-desc">{t.punto1Texto}</p>
+          </li>
+          <li class="inv-point reveal">
+            <h3 class="inv-point-title">{t.punto2Titulo}</h3>
+            <p class="inv-point-desc">{t.punto2Texto}</p>
+          </li>
+          <li class="inv-point reveal">
+            <h3 class="inv-point-title">{t.punto3Titulo}</h3>
+            <p class="inv-point-desc">{t.punto3Texto}</p>
+          </li>
+          <li class="inv-point reveal">
+            <h3 class="inv-point-title">{t.punto4Titulo}</h3>
+            <p class="inv-point-desc">{t.punto4Texto}</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SELLERS — Vertical timeline with progressive fill ===== -->
+  <section id="como-funciona" class="sect-sellers">
+    <div class="section-inner">
+      <div class="section-tag reveal">{t.venEtiqueta}</div>
+      <h2 class="section-title reveal">{t.venTitulo}</h2>
+      <div class="timeline" data-timeline>
+        <div class="timeline-track">
+          <div class="timeline-track-fill"></div>
+        </div>
+        <div class="timeline-step reveal" style="--reveal-delay: 0ms;">
+          <div class="timeline-marker">
+            <span class="timeline-num">01</span>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-title">{t.paso1Titulo}</div>
+            <div class="timeline-desc">{t.paso1Texto}</div>
+          </div>
+        </div>
+        <div class="timeline-step reveal" style="--reveal-delay: 150ms;">
+          <div class="timeline-marker">
+            <span class="timeline-num">02</span>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-title">{t.paso2Titulo}</div>
+            <div class="timeline-desc">{t.paso2Texto}</div>
+          </div>
+        </div>
+        <div class="timeline-step reveal" style="--reveal-delay: 300ms;">
+          <div class="timeline-marker">
+            <span class="timeline-num">03</span>
+          </div>
+          <div class="timeline-body">
+            <div class="timeline-title">{t.paso3Titulo}</div>
+            <div class="timeline-desc">{t.paso3Texto}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIFFERENTIATORS — Sección oscura: título a la izquierda, explicación a la derecha ===== -->
+  <section id="por-que" class="sect-diff">
+    <div class="section-inner">
+      <div class="diff-header">
+        <div class="section-tag reveal">{t.difEtiqueta}</div>
+        <h2 class="section-title reveal">{t.difTitulo}</h2>
+      </div>
+      <div class="diff-list">
+        <div class="diff-item reveal" style="--reveal-delay: 0ms;">
+          <div class="diff-body">
+            <div class="diff-title">{t.dif1Titulo}</div>
+            <div class="diff-desc">{t.dif1Texto}</div>
+          </div>
+        </div>
+        <div class="diff-item reveal" style="--reveal-delay: 100ms;">
+          <div class="diff-body">
+            <div class="diff-title">{t.dif2Titulo}</div>
+            <div class="diff-desc">{t.dif2Texto}</div>
+          </div>
+        </div>
+        <div class="diff-item reveal" style="--reveal-delay: 200ms;">
+          <div class="diff-body">
+            <div class="diff-title">{t.dif3Titulo}</div>
+            <div class="diff-desc">{t.dif3Texto}</div>
+          </div>
+        </div>
+        <div class="diff-item reveal" style="--reveal-delay: 300ms;">
+          <div class="diff-body">
+            <div class="diff-title">{t.dif4Titulo}</div>
+            <div class="diff-desc">{t.dif4Texto}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- El blog y la newsletter solo existen en español. -->
+  {!en && <Fragment>
+  <!-- ===== BLOG — Magazine-style grid ===== -->
+  <section id="blog" class="sect-blog">
+    <div class="section-inner">
+      <div class="section-tag reveal">Mercado inmobiliario</div>
+      <h2 class="section-title reveal">Artículos y análisis de mercado.</h2>
+      <div class="blog-grid">
+        {posts.map((post, i) => (
+          <a href={`/blog/${post.slug}`} class={`blog-card ${i === 0 ? 'blog-card--feat' : ''} reveal`} style={`--reveal-delay: ${i * 120}ms;`}>
+            <span class="blog-card-tag">{post.data.pillar ?? 'Artículo'}</span>
+            <div class="blog-card-title">{post.data.title}</div>
+            <div class="blog-card-excerpt">{post.data.description}</div>
+            <div class="blog-card-footer">
+              <span class="blog-card-date">{post.data.pubDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}</span>
+              <span class="blog-card-arrow">&rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="section-cta reveal">
+        <a href="/blog" class="btn-outline">Ver todos los artículos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER — Banda clara; el formulario (iframe de Beehiiv) se estiliza en su panel ===== -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="section-inner">
+      <div class="newsletter-box reveal">
+        <div class="newsletter-left">
+          <h2>Análisis de mercado cada semana.</h2>
+          <p>Datos reales sobre inversión inmobiliaria en Canarias. Sin relleno. Para inversores y propietarios que quieren tomar decisiones con información de calidad.</p>
+        </div>
+        <div class="newsletter-right">
+          <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="f412d34f-38e2-4cee-bb3e-bebeaf31b2d0"></script>
+          <script is:inline>
+            // El iframe lo inyecta Beehiiv sin nombre accesible: se le pone al aparecer.
+            (function () {
+              var box = document.currentScript && document.currentScript.parentElement;
+              if (!box) return;
+              new MutationObserver(function (_, obs) {
+                var frame = box.querySelector('iframe');
+                if (frame) { frame.title = 'Formulario de suscripción a la newsletter'; obs.disconnect(); }
+              }).observe(box, { childList: true, subtree: true });
+            })();
+          </script>
+        </div>
+      </div>
+    </div>
+  </section>
+  </Fragment>}
+
+  <!-- ===== CONTACT / MAP ===== -->
+  <section class="map-section" id="contacto">
+    <div class="section-inner">
+      <div class="section-tag reveal">{t.conEtiqueta}</div>
+      <div class="map-grid">
+        <div class="map-info reveal">
+          <h3>{t.conTitulo}</h3>
+          <div class="map-detail">
+            <div class="map-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="map-detail-text">
+              <strong>{t.conDireccion}</strong>
+              <span>Calle Dr. Antonio González, 9<br>38205 La Laguna, Santa Cruz de Tenerife</span>
+            </div>
+          </div>
+          <div class="map-detail">
+            <div class="map-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></div>
+            <div class="map-detail-text">
+              <strong>{t.conTelefono}</strong>
+              <a href="tel:+34679891027">+34 679 89 10 27</a>
+            </div>
+          </div>
+          <div class="map-detail">
+            <div class="map-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+            <div class="map-detail-text">
+              <strong>Email</strong>
+              <a href="mailto:yaddiel.samper@century21.es">yaddiel.samper@century21.es</a>
+            </div>
+          </div>
+          <div class="map-detail">
+            <div class="map-detail-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            <div class="map-detail-text">
+              <strong>{t.conHorario}</strong>
+              <span>{t.conHoras}</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed reveal">
+          <iframe
+            src={`https://www.google.com/maps?q=Calle%20Dr.%20Antonio%20Gonz%C3%A1lez%2C%209%2C%2038205%20La%20Laguna%2C%20Santa%20Cruz%20de%20Tenerife&hl=${lang}&z=17&output=embed`}
+            title={t.mapaTitulo}
+            width="600"
+            height="340"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REVIEWS — Horizontal scroll snap testimonials ===== -->
+  <section id="resenas" class="sect-reviews">
+    <div class="section-inner">
+      <div class="section-tag reveal">{t.resEtiqueta}</div>
+      <h2 class="section-title reveal">{t.resTitulo}</h2>
+    </div>
+    <div class="reviews-scroll" aria-label={t.resAria}>
+      <div class="reviews-track">
+        <div class="review-card reveal" style="--reveal-delay: 0ms;">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">{t.res1}</p>
+          <div class="review-author">
+            <div class="review-avatar">SR</div>
+            <div class="review-author-info">
+              <strong>Saray Ramos</strong>
+              <span>{t.res1Quien}</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal" style="--reveal-delay: 120ms;">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">{t.res2}</p>
+          <div class="review-author">
+            <div class="review-avatar">NG</div>
+            <div class="review-author-info">
+              <strong>Nido Gomera</strong>
+              <span>{t.res2Quien}</span>
+            </div>
+          </div>
+        </div>
+        <div class="review-card reveal" style="--reveal-delay: 240ms;">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="review-text">{t.res3}</p>
+          <div class="review-author">
+            <div class="review-avatar">JP</div>
+            <div class="review-author-info">
+              <strong>Jose Edgar Padron</strong>
+              <span>{t.res3Quien}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section-inner">
+      {en && <p class="reviews-nota reveal">Reviews translated from Spanish.</p>}
+      <div class="reviews-cta reveal">
+        <a href="https://share.google/79IdYMV3JquUvFMYU" target="_blank" rel="noopener">{t.resEnlace} &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VALUATION CTA ===== -->
+  <section class="cta-section" id="valoracion">
+    <div class="section-inner">
+      <div class="cta-box reveal">
+        <h2>{t.valTitulo}</h2>
+        <p>{t.valTexto}</p>
+        <form class="cta-form" id="valoracion-form" action="https://valuation.lystos.com" method="get" target="_blank" rel="noopener">
+          <input type="hidden" name="clientId" value="2f57af09-10e9-47ce-a505-281fa60511e3" />
+          <div class="rgpd-wrap">
+            <input type="checkbox" id="privacy-consent" required aria-describedby="privacy-error" />
+            {en
+              ? <label for="privacy-consent">I have read and accept the <a href="/en/privacy/">privacy policy</a>. <span class="rgpd-required">(required)</span></label>
+              : <label for="privacy-consent">He leído y acepto la <a href="/privacidad">política de privacidad</a>. <span class="rgpd-required">(obligatoria)</span></label>}
+          </div>
+          <p class="cta-hint" id="privacy-error" role="alert" hidden>{t.valError}</p>
+          <button type="submit" class="btn-primary">{t.valBoton}</button>
+        </form>
+        {en
+          ? <p class="cta-disclaimer">The valuation is done on Lystos, the provider of the valuation tool. Your data is processed under the GDPR; the details are in the <a href="/en/privacy/">privacy policy</a>.</p>
+          : <p class="cta-disclaimer">La valoración se hace en Lystos, el proveedor de la herramienta de valoración. Tus datos se tratan según el RGPD; los detalles están en la <a href="/privacidad">política de privacidad</a>.</p>}
+      </div>
+    </div>
+  </section>
+
+  {en ? (
+  <aside class="peer-line" aria-label="Service for agents">
+    <p>Are you an agent who needs a website like this one? <a href="/en/websites-for-agents/">I build it for you &rarr;</a></p>
+  </aside>
+  ) : (
+  <aside class="peer-line" aria-label="Servicio para asesores">
+    <p>¿Eres asesor y necesitas una web como esta? <a href="/webs-para-asesores">Te la hago yo &rarr;</a></p>
+  </aside>
+  )}
+  </div>
+
+  <script>
+    // La casilla obligatoria la valida el navegador (required). Aquí solo se
+    // muestra el aviso visible en el idioma de la página y se lleva el foco a la casilla.
+    const privacy = document.getElementById('privacy-consent') as HTMLInputElement | null;
+    const error = document.getElementById('privacy-error');
+    privacy?.addEventListener('invalid', (e) => {
+      e.preventDefault();
+      if (error) error.hidden = false;
+      privacy.focus();
+    });
+    privacy?.addEventListener('change', () => {
+      if (privacy.checked && error) error.hidden = true;
+    });
+  </script>
+</BaseLayout>
