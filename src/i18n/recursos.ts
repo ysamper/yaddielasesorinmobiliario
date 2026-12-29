@@ -7,7 +7,7 @@ const es = {
   etiqueta: 'Recursos gratuitos',
   intro: 'Dos recursos prácticos basados en tres años cerrando operaciones NPL en Canarias. Sin teoría. Sin relleno. Solo lo que funciona en la práctica.',
   checklistTitulo: 'Due diligence de un NPL en Canarias',
-  checklistTexto: '23 puntos que revisar antes de hacer ninguna oferta a un fondo. Organizado por fases: pre-análisis, registral, judicial, valoración y análisis de la operación.',
+  checklistTexto: '24 puntos que revisar antes de hacer ninguna oferta a un fondo. Organizado por fases: pre-análisis, registral, judicial, valoración y análisis de la operación.',
   checklist1: 'Verificación registral paso a paso',
   checklist2: 'Estado del procedimiento judicial',
   checklist3: 'Valoración independiente del activo',
@@ -34,7 +34,7 @@ const es = {
   cifraPremio: 'Premio Transacciones Institucionales Canarias',
   cifraAnios: '+3',
   cifraAniosTexto: 'Años mediando con fondos de inversión',
-  cifraPuntos: '23',
+  cifraPuntos: '24',
   cifraPuntosTexto: 'Puntos de due diligence en el checklist',
 };
 
