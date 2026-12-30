@@ -34,8 +34,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
           </h1>
           <p class="hero-sub">{t.heroTexto}</p>
           <div class="hero-actions">
+            <a href="#como-funciona" class="btn-primary">{t.heroVender} <span class="btn-arrow">&rarr;</span></a>
             <a href="#inversores" class="btn-primary">{t.heroInversor}</a>
-            <a href="#valoracion" class="btn-ghost">{t.heroVender} <span class="btn-arrow">&rarr;</span></a>
           </div>
           {en
             ? <p class="hero-direct">Prefer to talk now? <a href="https://wa.me/34679891027" target="_blank" rel="noopener">WhatsApp</a> or <a href="tel:+34679891027">call me</a>.</p>

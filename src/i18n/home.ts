@@ -2,13 +2,13 @@
 import type { Idioma } from './rutas';
 
 const es = {
-  metaTitulo: 'Yaddiel Samper | Asesor Inmobiliario y Especialista en NPL en Tenerife',
-  metaDescripcion: 'Especialista en inversión inmobiliaria y activos NPL en Tenerife. 3x Premio al Mejor Asesor en Transacciones Institucionales en Canarias. También capto propiedades en exclusiva.',
+  metaTitulo: 'Vender en Santa Cruz y La Laguna e inversión NPL | Yaddiel Samper',
+  metaDescripcion: 'Asesor inmobiliario en Tenerife. Vendo tu piso en Santa Cruz y La Laguna con estrategia y trabajo inversión en activos bancarios y NPL.',
   heroEtiqueta: 'Asesor inmobiliario en Tenerife',
-  heroTitular1: 'El mercado inmobiliario de Tenerife,',
+  heroTitular1: 'Vender tu piso e invertir en Tenerife,',
   heroTitular2: 'desde dentro.',
   heroTexto: 'Si eres inversor, te guío en activos NPL y operaciones con fondos. Si quieres vender, trabajo en exclusiva con propietarios que buscan resultados reales.',
-  heroInversor: 'Soy inversor',
+  heroInversor: 'Quiero invertir en activos bancarios y NPL',
   heroVender: 'Quiero vender',
   fotoAlt: 'Yaddiel Samper - Asesor Inmobiliario especializado en NPL y activos bancarios en Tenerife',
   cifraPremio: 'Premio al Mejor Asesor en Transacciones Institucionales',
